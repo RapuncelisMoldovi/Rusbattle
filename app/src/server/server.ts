@@ -7,6 +7,8 @@ import { NAMES, ORDER } from '../../shared/classes.ts';
 import { buildAt } from '../../shared/plans.ts';
 import { mobWolf } from '../../shared/mobs.ts';
 
+const STANCES = ['fierce', 'guard', 'tricky'];
+
 const app = Fastify({ logger: false });
 
 app.get('/api/classes', async () => ORDER.map(id => ({ id, name: NAMES[id] })));
@@ -15,7 +17,8 @@ app.post('/api/battle', async (req, reply) => {
   const body = (req.body ?? {}) as { classId?: string; stance?: Build['stance'] };
   const classId = body.classId ?? 'vitezya';
   if (!ORDER.includes(classId)) return reply.code(400).send({ error: 'нет такого класса' });
-  const stance = body.stance === 'guard' || body.stance === 'tricky' || body.stance === 'fierce' ? body.stance : undefined;
+  if (body.stance !== undefined && !STANCES.includes(body.stance)) return reply.code(400).send({ error: 'нет такой стойки' });
+  const stance = body.stance;
   // Первый бой первого часа: план собран Ильёй (основной набор), волчья стая с Дороги на Карачарово.
   const hero: Build = { ...buildAt(classId, 0), stance };
   const wolves = Array.from({ length: 3 }, () => mobWolf(0.5));
