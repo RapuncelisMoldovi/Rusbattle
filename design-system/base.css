@@ -1,0 +1,69 @@
+/* ============================================================
+   Сказочная Русь · «Гравюра» · базовые правила
+   Сброс, роли типографики, иконки, политика фокуса и движения.
+   Ссылается только на токены из tokens.css.
+   ============================================================ */
+
+/* ---------- Сброс ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+
+/* ---------- База документа ---------- */
+body{
+  background:var(--pit);
+  color:var(--pit-fg);
+  font:400 var(--fs-body)/1.6 var(--serif);
+}
+p{margin:0}
+
+/* ---------- Типографика: роли ---------- */
+/* Дисплей (38–58): капительная антиква, отрицательный трекинг */
+.t-display{
+  margin:0 0 var(--sp-6);
+  font-family:var(--serif);font-weight:600;
+  font-size:var(--fs-display);line-height:1.02;letter-spacing:var(--ls-display);
+}
+/* H2 раздела: антиква 27 */
+.t-h2{margin:0 0 var(--sp-5);font-family:var(--serif);font-weight:600;font-size:var(--fs-h2);line-height:1.12;letter-spacing:var(--ls-display);text-wrap:balance}
+/* Капитель-надзаголовок: КАПС с разрядкой */
+.t-caps{font-size:var(--fs-caption);font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--pit-muted)}
+/* Лид на подложке */
+.t-lead{margin:0;max-width:66ch;font-size:var(--fs-body);line-height:1.6;color:var(--pit-body);text-wrap:pretty}
+.t-lead b{color:var(--pit-fg)}
+/* Бегущий текст (≥14) */
+.t-text{font-size:var(--fs-text);line-height:1.5}
+/* Моно-число: время, статы, рейтинги */
+.t-num{font-family:var(--mono);font-size:var(--fs-caption);font-variant-numeric:tabular-nums}
+
+/* ---------- Иконки: моно-линия SVG 24-сетки ---------- */
+.icon{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.icon-lg{width:18px;height:18px}
+/* ---------- Иконки-арты: объёмные знаки 32-сетки, своя палитра (icons/kit.mjs) ---------- */
+/* цветом текста не красятся; меньше 15px не ставить; рядом всегда слово-название */
+.ico{width:18px;height:18px;flex:none}
+.ico-sm{width:15px;height:15px}
+.ico-lg{width:30px;height:30px}
+/* орнамент-разделитель заголовка экрана */
+.orn-mark{color:var(--brass);flex:none}
+
+/* ---------- Политики состояний ---------- */
+/* Фокус: только с клавиатуры, латунное кольцо со сдвигом */
+:focus{outline:none}
+:focus-visible{outline:var(--focus-w) solid var(--focus-color);outline-offset:var(--sp-1)}
+.cta-blood:focus-visible,.abtn:focus-visible{outline-width:3px}
+/* Отключено: приглушить, запретить курсор */
+:disabled,[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
+
+/* ---------- Мишень и хелперы ---------- */
+.nw{white-space:nowrap}
+/* визуально скрытый, но читаемый скринридером */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- Движение: уважать «уменьшить движение» ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* ---------- Выделение текста ---------- */
+::selection{background:var(--brass);color:var(--bark)}

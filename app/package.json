@@ -1,0 +1,17 @@
+{
+  "name": "skaz-rus-app",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "server": "node src/server/server.ts",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "fastify": "^5.2.0"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}

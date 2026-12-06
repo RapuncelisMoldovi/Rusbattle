@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Magical glow -->
+    <radialGradient id="glowBig" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.50"/>
+      <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#bfdbfe" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#93c5fd" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Steel, front sword -->
+    <linearGradient id="steelF" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="20%" stop-color="#d7e0ea"/>
+      <stop offset="45%" stop-color="#9fb0c2"/>
+      <stop offset="60%" stop-color="#c9d6e2"/>
+      <stop offset="80%" stop-color="#64748b"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="ridgeF" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+
+    <!-- Steel, back sword (slightly darker for depth) -->
+    <linearGradient id="steelB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b9c6d4"/>
+      <stop offset="25%" stop-color="#93a5b8"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="75%" stop-color="#8fa0b3"/>
+      <stop offset="100%" stop-color="#3e4c5e"/>
+    </linearGradient>
+    <linearGradient id="ridgeB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dbe4ee"/>
+      <stop offset="100%" stop-color="#a9bacb"/>
+    </linearGradient>
+
+    <!-- Gold -->
+    <linearGradient id="goldF" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff3b0"/>
+      <stop offset="25%" stop-color="#ffd34d"/>
+      <stop offset="50%" stop-color="#d99a1b"/>
+      <stop offset="70%" stop-color="#f7cf5e"/>
+      <stop offset="100%" stop-color="#9a6a08"/>
+    </linearGradient>
+    <linearGradient id="goldB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8c464"/>
+      <stop offset="30%" stop-color="#c39730"/>
+      <stop offset="60%" stop-color="#9a6a08"/>
+      <stop offset="100%" stop-color="#6e4a05"/>
+    </linearGradient>
+
+    <!-- Leather grip -->
+    <linearGradient id="gripF" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#a13232"/>
+      <stop offset="50%" stop-color="#7a2020"/>
+      <stop offset="100%" stop-color="#4a1010"/>
+    </linearGradient>
+    <linearGradient id="gripB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7a2626"/>
+      <stop offset="100%" stop-color="#350a0a"/>
+    </linearGradient>
+
+    <!-- Pommel gem -->
+    <radialGradient id="gem" cx="35%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#ffd1d1"/>
+      <stop offset="30%" stop-color="#ff5a5a"/>
+      <stop offset="70%" stop-color="#c81e1e"/>
+      <stop offset="100%" stop-color="#7f1010"/>
+    </radialGradient>
+
+  </defs>
+
+  <!-- glow behind the cross -->
+  <circle cx="256" cy="256" r="205" fill="url(#glowBig)"/>
+  <circle cx="256" cy="256" r="120" fill="url(#glowCore)"/>
+
+  <!-- back sword: tip to top-right -->
+  <g transform="rotate(45 256 256)">
+    <path d="M256 44 L239 308 L239 322 L273 322 L273 308 Z" fill="url(#steelB)"/>
+    <path d="M256 44 L239 308 L245 308 Z" fill="#1e293b" opacity="0.45"/>
+    <path d="M256 44 L273 308 L267 308 Z" fill="#cbd5e1" opacity="0.45"/>
+    <path d="M256 52 L252 70 L252 302 L260 302 L260 70 Z" fill="url(#ridgeB)" opacity="0.85"/>
+    <rect x="210" y="318" width="92" height="18" rx="9" fill="url(#goldB)"/>
+    <circle cx="210" cy="327" r="11" fill="url(#goldB)"/>
+    <circle cx="302" cy="327" r="11" fill="url(#goldB)"/>
+    <rect x="249" y="336" width="14" height="88" rx="5" fill="url(#gripB)"/>
+    <circle cx="256" cy="436" r="17" fill="url(#goldB)"/>
+    <circle cx="256" cy="436" r="7" fill="url(#gem)"/>
+  </g>
+
+  <!-- front sword: tip to top-left -->
+  <g transform="rotate(-45 256 256)">
+    <path d="M256 44 L239 308 L239 322 L273 322 L273 308 Z" fill="url(#steelF)"/>
+    <path d="M256 44 L239 308 L245 308 Z" fill="#334155" opacity="0.45"/>
+    <path d="M256 44 L273 308 L267 308 Z" fill="#ffffff" opacity="0.50"/>
+    <path d="M256 52 L252 70 L252 302 L260 302 L260 70 Z" fill="url(#ridgeF)" opacity="0.9"/>
+    <rect x="210" y="318" width="92" height="18" rx="9" fill="url(#goldF)"/>
+    <circle cx="210" cy="327" r="11" fill="url(#goldF)"/>
+    <circle cx="302" cy="327" r="11" fill="url(#goldF)"/>
+    <line x1="218" y1="323" x2="294" y2="323" stroke="#8a5a00" stroke-opacity="0.55" stroke-width="2"/>
+    <path d="M256 321 L262 327 L256 333 L250 327 Z" fill="#8a5a00" opacity="0.7"/>
+    <rect x="249" y="336" width="14" height="88" rx="5" fill="url(#gripF)"/>
+    <line x1="249" y1="350" x2="263" y2="350" stroke="#000000" stroke-opacity="0.45" stroke-width="3"/>
+    <line x1="249" y1="366" x2="263" y2="366" stroke="#000000" stroke-opacity="0.45" stroke-width="3"/>
+    <line x1="249" y1="382" x2="263" y2="382" stroke="#000000" stroke-opacity="0.45" stroke-width="3"/>
+    <line x1="249" y1="398" x2="263" y2="398" stroke="#000000" stroke-opacity="0.45" stroke-width="3"/>
+    <line x1="249" y1="412" x2="263" y2="412" stroke="#000000" stroke-opacity="0.45" stroke-width="3"/>
+    <circle cx="256" cy="436" r="17" fill="url(#goldF)"/>
+    <circle cx="256" cy="436" r="10.5" fill="none" stroke="#8a5a00" stroke-opacity="0.6" stroke-width="2"/>
+    <circle cx="256" cy="436" r="7" fill="url(#gem)"/>
+    <circle cx="253" cy="433" r="2" fill="#ffffff" opacity="0.9"/>
+  </g>
+
+  <!-- sparkles -->
+  <path d="M118 152 L121 162 L131 165 L121 168 L118 178 L115 168 L105 165 L115 162 Z" fill="#ffffff" opacity="0.95"/>
+  <path d="M398 128 L400.5 136 L408 138.5 L400.5 141 L398 149 L395.5 141 L388 138.5 L395.5 136 Z" fill="#ffffff" opacity="0.85"/>
+  <path d="M372 372 L374 378 L380 380 L374 382 L372 388 L370 382 L364 380 L370 378 Z" fill="#e0f2fe" opacity="0.8"/>
+</svg>

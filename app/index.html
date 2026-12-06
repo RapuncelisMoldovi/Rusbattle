@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Сказочная Русь — первый бой</title>
+    <style>
+      :root { color-scheme: dark; }
+      body { background: #17130e; color: #e8ddc4; font: 16px/1.5 Georgia, 'Times New Roman', serif; margin: 0; padding: 2rem; }
+      h1 { font-size: 1.5rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 0.3rem; }
+      .sub { color: #9c8f74; margin: 0 0 1.5rem; }
+      .classes { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+      button { background: #2a2318; color: #e8ddc4; border: 1px solid #5a4c33; padding: 0.5rem 1rem; font: inherit; cursor: pointer; }
+      button.on { border-color: #c9a962; color: #ffd98a; }
+      button:disabled { opacity: 0.4; cursor: default; }
+      #log { white-space: pre-wrap; background: #100d09; border: 1px solid #3a3122; padding: 1rem; min-height: 16rem; max-height: 26rem; overflow-y: auto; }
+      .row { display: flex; gap: 0.5rem; align-items: center; margin: 0.6rem 0; }
+      #result { margin-top: 0.8rem; color: #ffd98a; }
+      .hint { color: #9c8f74; font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Сказочная Русь</h1>
+    <p class="sub">Скелет вертикального среза: наставления → сервер считает бой → проигрывание записи. Волчья стая с Дороги на Карачарово.</p>
+    <div class="classes" id="classes"></div>
+    <div class="row">
+      <span class="hint">Стойка:</span>
+      <button data-stance="fierce" class="on">Напор</button>
+      <button data-stance="guard">Глухая оборона</button>
+      <button data-stance="tricky">Хитрый бой</button>
+    </div>
+    <div class="row">
+      <button id="fight">В бой</button>
+      <span id="status" class="hint"></span>
+    </div>
+    <div id="log"></div>
+    <div class="row">
+      <button id="skip" disabled>К результату</button>
+      <button data-speed="1" class="on">x1</button>
+      <button data-speed="2">x2</button>
+      <button data-speed="4">x4</button>
+    </div>
+    <div id="result"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

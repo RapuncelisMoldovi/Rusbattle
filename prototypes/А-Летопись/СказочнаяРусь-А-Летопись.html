@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="ru" data-zcode-design>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сказочная Русь — направление А «Летопись»</title>
+<style>
+:root{
+  --board-bg:#211711;
+  --board-fg:#e9dcc0;
+  --board-muted:#b3a181;
+  --paper:#f1e7cd;
+  --paper-2:#e9dcbc;
+  --paper-line:rgba(76,58,32,.35);
+  --ink:#2c2115;
+  --ink-soft:#5f5140;
+  --kinovar:#9d3324;
+  --gold:#8a6d24;
+  --green:#4a6a3c;
+  --font-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --font-body:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --font-mono:Consolas,"Lucida Console",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--board-bg);
+  color:var(--board-fg);
+  font:400 16px/1.6 var(--font-body);
+}
+.board{max-width:1220px;margin:0 auto;padding:56px 28px 96px}
+.eyebrow{
+  margin:0 0 10px;
+  font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--board-muted);
+}
+.board-head h1{
+  margin:0 0 14px;
+  font-family:var(--font-display);font-weight:600;
+  font-size:clamp(38px,5.2vw,58px);line-height:1.05;letter-spacing:-.02em;
+}
+.manifesto{max-width:66ch;margin:0;font-size:17px;color:#d8c9a8}
+.manifesto b{color:var(--board-fg);font-weight:600}
+.tok{
+  display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-end;
+  margin-top:30px;padding-top:22px;border-top:1px solid rgba(233,220,192,.18);
+}
+.tok-group{display:flex;gap:8px;align-items:center}
+.tok-swatch{width:20px;height:20px;border:1px solid rgba(233,220,192,.35);flex:none}
+.tok-name{font-size:12px;letter-spacing:.02em;color:var(--board-muted)}
+.tok-type{font-size:14px;color:var(--board-muted);max-width:230px;line-height:1.45}
+.tok-type b{color:var(--board-fg);font-weight:600}
+
+/* --- композиция доски --- */
+.screen{display:grid;grid-template-columns:300px minmax(0,1fr);gap:34px;margin-top:74px}
+.screen-note{position:relative}
+.screen-no{
+  margin:0 0 8px;
+  font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--board-muted);
+}
+.screen-note h2{
+  margin:0 0 12px;
+  font-family:var(--font-display);font-weight:600;font-size:27px;line-height:1.15;letter-spacing:-.01em;
+}
+.screen-note .lead{margin:0 0 14px;font-size:14px;color:#d8c9a8;line-height:1.55}
+.notes{margin:0;padding:0;list-style:none;border-top:1px solid rgba(233,220,192,.18)}
+.notes li{
+  position:relative;padding:10px 0 10px 20px;font-size:14px;line-height:1.5;color:#c4b494;
+  border-bottom:1px solid rgba(233,220,192,.12);
+}
+.notes li::before{content:"";position:absolute;left:2px;top:18px;width:9px;height:1px;background:var(--board-muted)}
+.notes li b{color:var(--board-fg);font-weight:600}
+
+/* --- лист игры --- */
+.shot{min-width:0}
+.g{
+  position:relative;
+  background:var(--paper);color:var(--ink);
+  border:1px solid #8a714e;
+  box-shadow:0 26px 60px rgba(0,0,0,.55);
+  font-size:14px;line-height:1.5;
+}
+.g::before{
+  content:"";position:absolute;inset:7px;border:1px solid var(--paper-line);
+  pointer-events:none;z-index:5;
+}
+.g *{font-family:var(--font-body)}
+.gbar{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:11px 20px;border-bottom:1px solid var(--paper-line);
+}
+.gbar-label{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.gbar-mid{display:flex;align-items:center;gap:7px}
+.dots{display:flex;gap:4px}
+.dot{width:9px;height:9px;border:1px solid var(--ink-soft);transform:rotate(45deg)}
+.dot.on{background:var(--kinovar);border-color:var(--kinovar)}
+.dots-note{font-size:12px;color:var(--ink-soft);letter-spacing:.04em;margin-left:6px}
+.purse{display:flex;gap:14px;font-size:13px}
+.purse span{display:inline-flex;align-items:center;gap:5px}
+.icon{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.icon-lg{width:18px;height:18px}
+
+.g-body{display:grid;grid-template-columns:196px minmax(0,1fr) 262px;gap:14px;padding:16px 20px 20px}
+.panel{background:var(--paper-2);border:1px solid var(--paper-line);padding:12px 13px}
+.panel h3{
+  margin:0 0 9px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft);
+}
+.g-h{margin:0 0 4px;font-family:var(--font-display);font-weight:600;font-size:18px;line-height:1.2}
+.dc{color:var(--kinovar)}
+.g-sub{margin:0 0 10px;font-size:12.5px;color:var(--ink-soft);font-style:italic}
+
+/* навигация */
+.nav-item{display:flex;align-items:center;gap:9px;padding:7px 2px;border-bottom:1px dashed var(--paper-line);font-size:13px}
+.nav-item:last-child{border-bottom:0}
+.nav-item .icon{color:var(--ink-soft)}
+.nav-item small{margin-left:auto;font-size:12px;letter-spacing:.05em;color:var(--ink-soft)}
+.nav-city{padding:9px 2px 5px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--kinovar)}
+
+/* герой */
+.hero-top{display:flex;gap:12px;align-items:flex-start}
+.sigil{
+  width:52px;height:62px;flex:none;border:1px solid var(--ink);padding:6px 5px;
+  display:flex;align-items:center;justify-content:center;color:var(--ink);
+}
+.sigil .icon{width:26px;height:26px;stroke-width:1.4}
+.hero-name{font-family:var(--font-display);font-weight:600;font-size:19px;line-height:1.15}
+.hero-meta{font-size:12.5px;color:var(--ink-soft);letter-spacing:.02em}
+.stat{display:grid;grid-template-columns:86px 1fr 30px;align-items:center;gap:9px;padding:4px 0;font-size:12.5px}
+.stat i{font-style:normal;color:var(--ink-soft)}
+.stat-bar{height:7px;background:rgba(60,44,24,.13);position:relative}
+.stat-fill{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.stat b{font-weight:600;text-align:right;font-size:12.5px}
+.xp{margin-top:10px;padding-top:9px;border-top:1px dashed var(--paper-line);font-size:13px;color:var(--ink-soft)}
+.xp b{color:var(--ink);font-weight:600}
+.slots{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.slot-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--paper-line);padding:3px 7px;font-size:12px;background:var(--paper)}
+.slot-chip .icon{width:13px;height:13px}
+.rar{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:0 5px;border:1px solid currentColor}
+.rar-1{color:#6d6047}.rar-2{color:var(--green)}.rar-3{color:#74590f}.rar-4{color:var(--kinovar)}.rar-5{color:#2c2115;background:#d9cba4}
+
+/* дневная доска */
+.board-row{display:flex;align-items:center;gap:9px;padding:8px 2px;border-bottom:1px dashed var(--paper-line);font-size:13px}
+.board-row:last-child{border-bottom:0}
+.board-row .icon{color:var(--ink-soft)}
+.board-row b{font-weight:600}
+.board-count{margin-left:auto;font-family:var(--font-display);font-size:14px;letter-spacing:.03em}
+.board-count.done{color:var(--green)}
+.board-count.part{color:var(--ink)}
+.board-count.off{color:var(--ink-soft);font-size:12px}
+.board-hint{margin:9px 0 0;font-size:12.5px;color:var(--ink-soft);font-style:italic}
+
+/* лента */
+.feed-item{padding:8px 0;border-bottom:1px dashed var(--paper-line);font-size:14px;line-height:1.45}
+.feed-item:last-child{border-bottom:0}
+.feed-tag{display:block;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--kinovar);margin-bottom:2px}
+.feed-item time{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
+.feed-item a,.feed-link{color:var(--kinovar);text-decoration:underline;text-underline-offset:2px}
+
+/* кнопки */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--font-body);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink);background:transparent;border:1px solid var(--ink);
+  padding:9px 18px;cursor:pointer;
+}
+.btn-primary{background:var(--kinovar);border-color:var(--kinovar);color:#f6ecd9}
+.btn-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+@media (max-width:1040px){
+  .screen{grid-template-columns:1fr;gap:22px}
+  .g-body{grid-template-columns:1fr 1fr}
+  .g-nav{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 18px}
+  .g-nav .panel{border:0;padding:0}
+}
+@media (max-width:640px){
+  .board{padding:40px 16px 72px}
+  .g-body{grid-template-columns:1fr;padding:12px 14px}
+  .gbar{flex-wrap:wrap}
+}
+
+/* --- экран наставлений --- */
+.rec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.pl-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.pl-name{font-family:var(--font-display);font-weight:600;font-size:17px}
+.rating{font-family:var(--font-display);font-size:14px;white-space:nowrap}
+.rating small{font-size:12px;color:var(--ink-soft);font-weight:400}
+.mv{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--paper-line);font-size:13px}
+.mv:last-child{border-bottom:0}
+.mv .icon{color:var(--ink-soft)}
+.mv b{font-weight:600}
+.mv-tag{font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;border:1px solid currentColor;padding:1px 5px;color:var(--kinovar)}
+.mv-cond{margin-left:auto;color:var(--ink-soft);font-style:italic;font-size:12px}
+.stances{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stance{border:1px solid var(--paper-line);padding:10px 11px;background:var(--paper)}
+.stance h3{margin:0 0 4px;font-family:var(--font-display);font-size:15px;font-weight:600}
+.stance p{margin:0;font-size:12.5px;color:var(--ink-soft);line-height:1.45}
+.stance.on{border-color:var(--kinovar);box-shadow:inset 0 0 0 1px var(--kinovar)}
+.stance .on-tag{display:block;margin-top:6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--kinovar)}
+.plan-row{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(0,1.2fr);gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--paper-line);font-size:13px}
+.plan-row:last-child{border-bottom:0}
+.order{width:20px;height:20px;border:1px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;width:22px;height:22px}
+.order.empty{border-style:dashed;color:var(--ink-soft)}
+.plan-name{display:flex;align-items:center;gap:7px;font-weight:600;min-width:0}
+.plan-name .icon{color:var(--ink-soft)}
+.cond{display:flex;align-items:center;gap:6px;color:var(--ink-soft);font-style:italic;font-size:12.5px}
+.cond .icon{width:12px;height:12px}
+.tpl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tpl-chip{border:1px dashed var(--ink-soft);padding:5px 10px;font-size:12px;color:var(--ink-soft)}
+.tpl-chip.on{border-style:solid;border-color:var(--kinovar);color:var(--kinovar)}
+.share-note{font-size:12.5px;font-style:italic;color:var(--ink-soft)}
+.share-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--paper-line);padding:3px 8px;font-size:12px;font-style:italic;color:var(--ink-soft)}
+
+/* --- экран схватки и разбора --- */
+.bt-top{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--paper-line)}
+.bt-res{font-family:var(--font-display);font-weight:600;font-size:20px}
+.bt-res small{font-size:12px;color:var(--ink-soft);font-weight:400}
+.rating-delta{font-size:13px}
+.rating-delta b{color:var(--green)}
+.stage{display:grid;grid-template-columns:1fr 120px 1fr;gap:14px;padding:14px 20px;border-bottom:1px solid var(--paper-line)}
+.fighter h3{margin:0 0 6px;font-family:var(--font-display);font-size:15px;font-weight:600}
+.hbar{height:12px;border:1px solid var(--ink);position:relative;margin-bottom:6px;background:var(--paper)}
+.hfill{position:absolute;inset:1px auto 1px 1px;background:var(--ink)}
+.tk{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--ink-soft)}
+.hp-num{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-soft)}
+.rbar{height:5px;border:1px solid var(--paper-line);position:relative;margin-top:6px;background:var(--paper)}
+.rfill{position:absolute;inset:1px auto 1px 1px;background:var(--gold)}
+.rlabel{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);margin-top:3px}
+.statuses{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.st-chip{font-size:12px;border:1px solid var(--ink-soft);color:var(--ink-soft);padding:1px 6px;letter-spacing:.03em}
+.st-chip.bad{border-color:var(--kinovar);color:var(--kinovar)}
+.st-chip.good{border-color:var(--green);color:var(--green)}
+.vs{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink-soft);font-size:12px;font-style:italic;text-align:center}
+.tl-wrap{padding:12px 20px 20px;border-bottom:1px solid var(--paper-line)}
+.tl-controls{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.speedseg{display:flex;border:1px solid var(--ink)}
+.speedseg span{padding:4px 12px;font-family:var(--font-mono);font-size:12px;border-right:1px solid var(--ink)}
+.speedseg span:last-child{border-right:0}
+.speedseg .on{background:var(--ink);color:var(--paper)}
+.tl-note{font-size:12.5px;color:var(--ink-soft);font-style:italic;margin-left:auto}
+.tl{position:relative;height:52px;margin:0 14px 18px;border-bottom:2px solid var(--ink)}
+.tl-min,.tl-max{position:absolute;top:calc(100% + 4px);font-family:var(--font-mono);font-size:12px;color:var(--ink-soft)}
+.tl-min{left:0}.tl-max{right:0}
+.ev{position:absolute;bottom:0;width:1px;background:var(--ink-soft)}
+.ev-dot{position:absolute;bottom:-5px;left:-4.5px;width:9px;height:9px;transform:rotate(45deg)}
+.ev-lab{position:absolute;bottom:calc(100% + 2px);left:-42px;width:84px;text-align:center;font-size:12px;letter-spacing:.02em;color:var(--ink);line-height:1.4}
+.ev-k .ev-dot{background:var(--kinovar)}
+.ev:nth-child(even) .ev-lab{bottom:calc(100% + 40px)}
+@media (max-width:700px){.ev-lab{display:none}}
+.ev-g .ev-dot{background:var(--green)}
+.ev-o .ev-dot{background:var(--gold)}
+.journal{padding:12px 20px;border-bottom:1px solid var(--paper-line)}
+.j-row{display:flex;gap:12px;padding:4px 0;font-size:14px;border-left:2px solid transparent;align-items:baseline}
+.j-row time{font-family:var(--font-mono);font-size:12px;color:var(--ink-soft);flex:none;width:44px}
+.j-row.hit{border-left-color:var(--green);padding-left:10px;background:rgba(74,106,60,.07)}
+.j-row.miss{border-left-color:var(--kinovar);padding-left:10px;background:rgba(157,51,36,.06)}
+.parse{display:grid;grid-template-columns:1.1fr 1.25fr 1fr;gap:14px;align-items:start;padding:16px 20px 18px}
+.dmg-row{padding:5px 0;border-bottom:1px dashed var(--paper-line);font-size:13px}
+.dmg-row:last-child{border-bottom:0}
+.dmg-line{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dmg-bar{height:6px;background:rgba(60,44,24,.13);margin-top:3px;position:relative}
+.dmg-fill{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.dmg-fill.kin{background:var(--kinovar)}
+.cond-count{font-family:var(--font-mono);font-size:12px}
+.margin-note{font-style:italic;color:var(--kinovar);font-size:14px;line-height:1.5;padding:2px 0 2px 12px;border-left:2px solid var(--kinovar);margin:8px 0}
+.parse-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 20px;border-top:1px solid var(--paper-line);font-size:12.5px;color:var(--ink-soft);flex-wrap:wrap}
+
+@media (max-width:900px){
+  .rec{grid-template-columns:1fr}
+  .stances{grid-template-columns:1fr}
+  .stage{grid-template-columns:1fr}
+  .vs{flex-direction:row;order:-1}
+  .parse{grid-template-columns:1fr}
+  .plan-row{grid-template-columns:22px minmax(0,1fr)}
+  .plan-row .cond{grid-column:2}
+}
+@media (max-width:640px){
+  .tl-lab-hide{display:none}
+}
+.jump{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px}.jump a{display:inline-block;padding:8px 0;font-size:13px;color:var(--board-muted);text-decoration:underline;text-underline-offset:3px}.jump a:hover{color:var(--board-fg)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-sword" viewBox="0 0 24 24"><path d="M5 19l10.5-10.5M17.5 6.5l2-2M15.5 8.5l-1.5-1.5 3-3 1.5 1.5-3 3zM7 17l-2 4 4-2M9.5 14.5l2 2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M12 7v9"/></symbol>
+    <symbol id="i-bow" viewBox="0 0 24 24"><path d="M6 3c8 2 11 7 12 15M6 3l1.5 5.5M6 3L4.5 8.5M6 3c0 6 2 11 6 14"/><path d="M4 20L17 7M17 7h-4M17 7v4"/></symbol>
+    <symbol id="i-dagger" viewBox="0 0 24 24"><path d="M6 18L15 9M17 7l1-1M8 20l-2 1 1-2M14 8l2 2"/></symbol>
+    <symbol id="i-staff" viewBox="0 0 24 24"><path d="M12 21V8M12 5.5a2.5 2.5 0 100-.01M12 3v0M8 6l1.5 1.5M16 6l-1.5 1.5"/></symbol>
+    <symbol id="i-herbs" viewBox="0 0 24 24"><path d="M12 21v-8M12 13c0-4-2.5-6-6-6 0 4 2.5 6 6 6zM12 13c0-4 2.5-6 6-6 0 4-2.5 6-6 6z"/></symbol>
+    <symbol id="i-gusli" viewBox="0 0 24 24"><path d="M4 8l16-3v13L4 17V8z"/><path d="M8 8.8v7.4M12 8.3v7.6M16 7.8v7.9"/></symbol>
+    <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="4" ry="3.2"/><circle cx="7.5" cy="10" r="1.6"/><circle cx="12" cy="8.5" r="1.6"/><circle cx="16.5" cy="10" r="1.6"/></symbol>
+    <symbol id="i-march" viewBox="0 0 24 24"><path d="M3 20l5-8 4 5 3-4 6 7"/><path d="M14 9V3h5l-1.5 1.5L19 6h-5"/></symbol>
+    <symbol id="i-arena" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20M8 4H4v4M16 4h4v4M4 16v4h4M20 16v4h-4"/></symbol>
+    <symbol id="i-den" viewBox="0 0 24 24"><path d="M4 20v-7c0-5 3.5-9 8-9s8 4 8 9v7"/><path d="M9 20v-5c0-2 1.3-3.5 3-3.5s3 1.5 3 3.5v5"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 17l-1-9 5 4 4-7 4 7 5-4-1 9H4z"/><path d="M4 20h16"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17"/><path d="M9 4V2.5h6V4M8 10h8M8 14h8M8 18h5"/></symbol>
+    <symbol id="i-quill" viewBox="0 0 24 24"><path d="M5 19c8-1 13-6 15-16-9 1-15 5-15 12 0 2 .5 3 .5 3M5 19l6-6"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M7 4h11v13a3 3 0 01-3 3H7"/><path d="M7 4a2 2 0 00-2 2v1h4V6a2 2 0 00-2-2zM10 9h5M10 13h5M7 20a3 3 0 01-1-5.8V7"/></symbol>
+    <symbol id="i-silver" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2"/></symbol>
+    <symbol id="i-gold" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path d="M7 4h10l4 5-9 12L3 9l4-5z"/><path d="M3 9h18M12 21L8.5 9l3.5-5 3.5 5L12 21"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 14.5 4 9a4.2 4.2 0 018-1.8A4.2 4.2 0 0120 9c0 5.5-8 11-8 11z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-3.5 0-6-2.3-6-5.5C6 12 9 10 10 6c0 0 1 2 2.5 3C12 6.5 12.5 4 15 3c-.5 3 3 5.5 3 8.5 0 6-2.5 9.5-6 9.5z"/><path d="M12 21c-1.7 0-3-1.3-3-3 0-1.8 1.5-2.8 3-4.5 1.5 1.7 3 2.7 3 4.5 0 1.7-1.3 3-3 3z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13h5l-1 8 8-10h-5l1-8z"/></symbol>
+    <symbol id="i-thread" viewBox="0 0 24 24"><path d="M8 4h8M8 20h8M10 4c0 5-1 8-1 11 0 2.5 1.5 4 3 5M14 4c0 5 1 8 1 11 0 2.5-1.5 4-3 5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-speed" viewBox="0 0 24 24"><path d="M5 5l7 7-7 7M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8V4z"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="12"/><path d="M4 13h16M12 9v12M8.5 9C7 9 6 8 6 6.5 6 5.2 7 4 8.5 4 10.5 4 12 6 12 9c0-3 1.5-5 3.5-5C17 4 18 5.2 18 6.5 18 8 17 9 15.5 9"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.5 2.8-5.5 5.5-5.5s4.9 2 5.5 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.7c2.3.3 3.7 2 4.2 4.8"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/><path d="M10 20v-6h4v6"/></symbol>
+    <symbol id="i-market" viewBox="0 0 24 24"><path d="M4 8l1.5-4h13L20 8M4 8c0 1.6 1.3 2.8 2.7 2.8S9.3 9.6 9.3 8c0 1.6 1.3 2.8 2.7 2.8s2.7-1.2 2.7-2.8c0 1.6 1.3 2.8 2.7 2.8S20 9.6 20 8"/><path d="M5 11v9h14v-9M10 20v-6h4v6"/></symbol>
+    <symbol id="i-anvil" viewBox="0 0 24 24"><path d="M4 8h9c4 0 6 2 7 4H4V8zM8 12v4M6 16h8v3H6z"/></symbol>
+    <symbol id="i-potion" viewBox="0 0 24 24"><path d="M10 3h4M11 3v4l4.5 7A5 5 0 0111 21h-2a5 5 0 01-2.5-7L8 7V3"/><path d="M8.3 14h7.4"/></symbol>
+    <symbol id="i-idol" viewBox="0 0 24 24"><path d="M8 21l1-11h6l1 11M9 10V6a3 3 0 016 0v4"/><path d="M12 3v2M6 6l2 2M18 6l-2 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 13l5 5L20 7"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8.5 8.5 0 019.5 3.5 8.5 8.5 0 1020 14z"/></symbol>
+  </defs>
+</svg>
+
+<div class="board">
+  <header class="board-head">
+    <p class="eyebrow">Сказочная Русь · концепты интерфейса · направление А из трёх</p>
+    <h1>«Летопись»</h1>
+    <p class="manifesto">Интерфейс как рукописная книга: лист пергамента, чернильные линии, киноварные буквицы и пометки на полях. Направление под главную идею игры — <b>игрок наставник</b>: план боя читается как ряд на бересте, разбор — как летописная запись с красными исправлениями. Медленное, книжное чтение; без тяжёлых анимаций — как и задумано в стеке (DOM и CSS).</p>
+    <div class="tok">
+      <div class="tok-group"><span class="tok-swatch" style="background:#f1e7cd"></span><span class="tok-name">пергамент</span></div>
+      <div class="tok-group"><span class="tok-swatch" style="background:#2c2115"></span><span class="tok-name">чернила</span></div>
+      <div class="tok-group"><span class="tok-swatch" style="background:#9d3324"></span><span class="tok-name">киноварь</span></div>
+      <div class="tok-group"><span class="tok-swatch" style="background:#8a6d24"></span><span class="tok-name">златник</span></div>
+      <div class="tok-group"><span class="tok-swatch" style="background:#4a6a3c"></span><span class="tok-name">зелень</span></div>
+      <div class="tok-type"><b>Антиква</b> — Iowan Old Style / Palatino / Georgia; капители с разрядкой; киноварь — только буквица, выбор и главная кнопка</div>
+    </div>
+  </header>
+
+  <main>
+    <nav class="jump" aria-label="К экранам"><a href="#screen-1">Экран 1 · Двор</a><a href="#screen-2">Экран 2 · Наставления</a><a href="#screen-3">Экран 3 · Схватка и разбор</a></nav>
+    <!-- ============ ЭКРАН 1. ДВОР ============ -->
+    <section class="screen" id="screen-1" data-variant="летопись" data-od-id="screen-dvor">
+      <div class="screen-note">
+        <p class="screen-no">Экран 1 · главное</p>
+        <h2>Двор</h2>
+        <p class="lead">Микро-сеанс «зайти на дух»: что случилось ночью, что сделано сегодня, куда пойти. Дневная доска — чек-лист вместо квестов.</p>
+        <ul class="notes">
+          <li><b>Норяд дня</b> — охота 3, поход 1, арена 5 атак; логово и босс приходят по дням недели.</li>
+          <li><b>Лента</b> сверху: ночные защиты арены, продажи витрины, дела дружины.</li>
+          <li>Лимитов и таймеров энергии нет — только счётчики дня.</li>
+          <li>Дар за вход не сбрасывает счёт: пропущенный день замораживает его.</li>
+          <li>Навигация — улицы Мурома; город живёт без игрока.</li>
+        </ul>
+      </div>
+      <div class="shot">
+        <div class="g">
+          <div class="gbar">
+            <span class="gbar-label">День 9-й · среда · до сброса 7 ч 12 м</span>
+            <span class="gbar-mid"><span class="dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span><span class="dots-note">дар за вход · 4-й день</span></span>
+            <span class="purse">
+              <span><svg class="icon"><use href="#i-gold"/></svg>2 златника</span>
+              <span><svg class="icon"><use href="#i-silver"/></svg>128 серебряников</span>
+              <span><svg class="icon"><use href="#i-gem"/></svg>—</span>
+            </span>
+          </div>
+          <div class="g-body">
+            <div class="g-nav panel">
+              <p class="nav-city">Муром</p>
+              <div class="nav-item"><svg class="icon icon-lg"><use href="#i-house"/></svg>Карачаровская<small>двор Ильи</small></div>
+              <div class="nav-item"><svg class="icon icon-lg"><use href="#i-paw"/></svg>Охота<small>2/3</small></div>
+              <div class="nav-item"><svg class="icon icon-lg"><use href="#i-march"/></svg>Поход<small>0/1</small></div>
+              <div class="nav-item"><svg class="icon icon-lg"><use href="#i-arena"/></svg>Арена<small>3/5</small></div>
+              <div class="nav-item"><svg class="icon icon-lg"><use href="#i-market"/></svg>Торговый ряд<small>витрина</small></div>
+              <div class="nav-item"><svg class="icon icon-lg"><use href="#i-anvil"/></svg>Кузнечная слобода<small>наша</small></div>
+              <div class="nav-item"><svg class="icon icon-lg"><use href="#i-herbs"/></svg>Травяная<small>зелья</small></div>
+              <div class="nav-item"><svg class="icon icon-lg"><use href="#i-idol"/></svg>Капище на Валу<small>Гром · Нить</small></div>
+              <p class="nav-city">Дела</p>
+              <div class="nav-item"><svg class="icon icon-lg"><use href="#i-people"/></svg>Дружина «Ратники»</div>
+              <div class="nav-item"><svg class="icon icon-lg"><use href="#i-anvil"/></svg>Цех кузнецов</div>
+            </div>
+
+            <div style="display:grid;gap:14px;min-width:0">
+              <div class="panel">
+                <div class="hero-top">
+                  <div class="sigil" aria-label="Знак класса Витязь"><svg class="icon"><use href="#i-shield"/></svg></div>
+                  <div style="min-width:0">
+                    <p class="hero-name">Ратибор</p>
+                    <p class="hero-meta">Витязь · 12-й уровень · склонность Вече · дружина «Ратники»</p>
+                  </div>
+                </div>
+                <div style="margin-top:10px">
+                  <div class="stat"><i>Сила</i><span class="stat-bar"><span class="stat-fill" style="width:64%"></span></span><b>64</b></div>
+                  <div class="stat"><i>Ведовство</i><span class="stat-bar"><span class="stat-fill" style="width:12%"></span></span><b>12</b></div>
+                  <div class="stat"><i>Ловкость</i><span class="stat-bar"><span class="stat-fill" style="width:34%"></span></span><b>34</b></div>
+                  <div class="stat"><i>Крепость</i><span class="stat-bar"><span class="stat-fill" style="width:76%"></span></span><b>76</b></div>
+                  <div class="stat"><i>Воля</i><span class="stat-bar"><span class="stat-fill" style="width:32%"></span></span><b>32</b></div>
+                </div>
+                <p class="xp">Здоровье 1019 · до 13-го уровня <b>1,4 круга</b> · сила ×1,24</p>
+                <div class="slots">
+                  <span class="slot-chip"><svg class="icon"><use href="#i-sword"/></svg>Меч ремесл.<span class="rar rar-2">добротный</span></span>
+                  <span class="slot-chip"><svg class="icon"><use href="#i-shield"/></svg>Шлем кожаный<span class="rar rar-1">обычный</span></span>
+                  <span class="slot-chip"><svg class="icon"><use href="#i-shield"/></svg>Броня бляхарная<span class="rar rar-2">добротный</span></span>
+                  <span class="slot-chip"><svg class="icon"><use href="#i-scroll"/></svg>Плащ дорожный<span class="rar rar-1">обычный</span></span>
+                  <span class="slot-chip"><svg class="icon"><use href="#i-bolt"/></svg>Оберег Перуна<span class="rar rar-3">редкий</span></span>
+                </div>
+              </div>
+
+              <div class="panel">
+                <h3>Норяд дня</h3>
+                <div class="board-row"><svg class="icon icon-lg"><use href="#i-paw"/></svg><span>Охота у Дороги на Карачарово</span><span class="board-count part">2/3</span></div>
+                <div class="board-row"><svg class="icon icon-lg"><use href="#i-march"/></svg><span>Поход · Болото за Окой</span><span class="board-count">0/1</span></div>
+                <div class="board-row"><svg class="icon icon-lg"><use href="#i-arena"/></svg><span>Арена · 5 атак</span><span class="board-count part">3/5</span></div>
+                <div class="board-row"><svg class="icon icon-lg"><use href="#i-den"/></svg><span>Логово Атамана</span><span class="board-count">0/1</span></div>
+                <div class="board-row"><svg class="icon icon-lg"><use href="#i-crown"/></svg><span>Мировой босс · Морской царь</span><span class="board-count off">пт–вс</span></div>
+                <p class="board-hint">Пятница — объявление босса, суббота — уличный вечер дружин.</p>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h3>Лента</h3>
+              <div class="feed-item">
+                <span class="feed-tag">Ночью · арена</span>
+                Тихон, Удалец 11-го ур. (1062), вызвал тебя на Карачаровской. Защитный план выстоял. <span class="feed-link">Разбор боя</span>
+                <br><time>03:47</time>
+              </div>
+              <div class="feed-item">
+                <span class="feed-tag">Витрина</span>
+                Кожаный шлем (обычный) продан за 48 серебряников. Пошлина 3%.
+                <br><time>06:15</time>
+              </div>
+              <div class="feed-item">
+                <span class="feed-tag">Дружина</span>
+                «Ратники» взяли Кузнечную слободу у стража. Улица даёт −10% к цене усиления всем своим.
+                <br><time>вчера, 21:30</time>
+              </div>
+              <div class="feed-item">
+                <span class="feed-tag">Защитный план</span>
+                План от 8-го дня стоит. <span class="feed-link">Пересмотреть</span> — до вызова на 24 часа надо успеть сменить.
+                <br><time>вчера, 19:02</time>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ ЭКРАН 2. НАСТАВЛЕНИЯ ============ -->
+    <section class="screen" id="screen-2" data-variant="летопись" data-od-id="screen-nastavleniya">
+      <div class="screen-note">
+        <p class="screen-no">Экран 2 · ядро игры</p>
+        <h2>Наставления</h2>
+        <p class="lead">Перед боем решений нет — они все здесь: разведка, обязательная стойка, условие на каждый приём, порядок. План пишется как грамота.</p>
+        <ul class="notes">
+          <li><b>Три безымянных кандидата</b> позади: класс соперника скрыт до выбора, отказаться нельзя (11.2).</li>
+          <li><b>Стойка одна на бой</b> и обязательна: Напор, Глухая оборона или Хитрый бой.</li>
+          <li>Десять условий на приёмы, от «как только готов» до «когда враг оглушён».</li>
+          <li>Условия приёмов противника <b>скрыты</b> — разведка даёт характеристики, снаряжение и приёмы.</li>
+          <li>Заготовки: три ячейки у каждого, подписчику — без ограничения.</li>
+        </ul>
+      </div>
+      <div class="shot">
+        <div class="g">
+          <div class="gbar">
+            <span class="gbar-label">Арена · вызов · окно рейтинга ±150, уровней ±2</span>
+            <span class="gbar-mid"><span class="share-chip">твоя доля +7%</span><span class="share-chip">доля Велеслава −2%</span></span>
+            <span class="purse"><span class="share-note">настрой виден до блокировки плана — решение вопроса №3</span></span>
+          </div>
+          <div class="g-body" style="grid-template-columns:1fr;padding:16px 20px 20px">
+            <div class="rec">
+              <div class="panel">
+                <div class="pl-head">
+                  <span class="pl-name"><span class="dc">В</span>елеслав</span>
+                  <span class="rating">1043 <small>рейтинг · 12-й ур.</small></span>
+                </div>
+                <p class="g-sub">Волхв · «Мора» в дружинных слотах не выучена · записи прошлых боёв: 2</p>
+                <div class="stat"><i>Сила</i><span class="stat-bar"><span class="stat-fill" style="width:12%"></span></span><b>12</b></div>
+                <div class="stat"><i>Ведовство</i><span class="stat-bar"><span class="stat-fill" style="width:92%"></span></span><b>92</b></div>
+                <div class="stat"><i>Ловкость</i><span class="stat-bar"><span class="stat-fill" style="width:32%"></span></span><b>32</b></div>
+                <div class="stat"><i>Крепость</i><span class="stat-bar"><span class="stat-fill" style="width:27%"></span></span><b>27</b></div>
+                <div class="stat"><i>Воля</i><span class="stat-bar"><span class="stat-fill" style="width:52%"></span></span><b>52</b></div>
+                <div style="margin-top:10px">
+                  <div class="mv"><svg class="icon"><use href="#i-bolt"/></svg><b>Громовой удар</b><span class="mv-tag">срыв</span><span class="mv-cond">условие скрыто</span></div>
+                  <div class="mv"><svg class="icon"><use href="#i-eye"/></svg><b>Сглаз</b><span class="mv-cond">условие скрыто</span></div>
+                  <div class="mv"><svg class="icon"><use href="#i-thread"/></svg><b>Вытянуть силу</b><span class="mv-cond">условие скрыто</span></div>
+                  <div class="mv"><svg class="icon"><use href="#i-moon"/></svg><b>Морок</b><span class="mv-cond">условие скрыто</span></div>
+                </div>
+                <p class="xp">Снаряжение: посох ученика (редкий), оберег Нити, лёгкая ткань. Здоровье ≈ 705.</p>
+              </div>
+
+              <div class="panel">
+                <h3>План боя</h3>
+                <div class="plan-row"><span class="order">1</span><span class="plan-name"><svg class="icon"><use href="#i-sword"/></svg>Треснуть</span><span class="cond"><svg class="icon"><use href="#i-quill"/></svg>когда враг замахнулся на сильный приём</span><span class="order empty" title="порядок"></span></div>
+                <div class="plan-row"><span class="order">2</span><span class="plan-name"><svg class="icon"><use href="#i-shield"/></svg>Стеною встать</span><span class="cond"><svg class="icon"><use href="#i-quill"/></svg>когда враг замахнулся на Громовой удар</span><span class="order empty"></span></div>
+                <div class="plan-row"><span class="order">3</span><span class="plan-name"><svg class="icon"><use href="#i-flame"/></svg>Натиск</span><span class="cond"><svg class="icon"><use href="#i-quill"/></svg>когда враг оглушён или уязвим</span><span class="order empty"></span></div>
+                <div class="plan-row"><span class="order">4</span><span class="plan-name"><svg class="icon"><use href="#i-herbs"/></svg>Второе дыхание</span><span class="cond"><svg class="icon"><use href="#i-quill"/></svg>когда моё здоровье ниже 50%</span><span class="order empty"></span></div>
+                <div class="plan-row"><span class="order">5</span><span class="plan-name"><svg class="icon"><use href="#i-thread"/></svg>Заговорить кровь</span><span class="cond"><svg class="icon"><use href="#i-quill"/></svg>когда моё здоровье ниже 25%</span><span class="order empty"></span></div>
+                <div class="plan-row"><span class="order">6</span><span class="plan-name" style="color:var(--ink-soft)">пустой слот</span><span class="cond">сюда встанет заклинание или приём со снаряжения</span><span class="order empty"></span></div>
+                <p class="xp">Ярость к бою: 20 · порядок приёмов — по цифрам слева.</p>
+                <div class="tpl">
+                  <span class="tpl-chip on">Против волхвов</span>
+                  <span class="tpl-chip">Охота · стая</span>
+                  <span class="tpl-chip">Чистый лист</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h3 style="margin:2px 0 8px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-soft)">Стойка — одна на бой, обязательна</h3>
+              <div class="stances">
+                <div class="stance on">
+                  <h3>Напор</h3>
+                  <p>урон ×1,15, получаемый ×1,10. Бьёт сильнее и подставляется.</p>
+                  <span class="on-tag">выбрана</span>
+                </div>
+                <div class="stance">
+                  <h3>Глухая оборона</h3>
+                  <p>урон ×0,92, получаемый ×0,88. Война на истощение.</p>
+                </div>
+                <div class="stance">
+                  <h3>Хитрый бой</h3>
+                  <p>урон ×1,01, отвечает вдвое быстрее, лучше держит замах.</p>
+                </div>
+              </div>
+              <div class="btn-row" style="margin-top:14px">
+                <button class="btn btn-primary" type="button"><svg class="icon"><use href="#i-arena"/></svg>В бой</button>
+                <button class="btn" type="button"><svg class="icon"><use href="#i-scroll"/></svg>Заготовки</button>
+                <span class="share-note">План сохранится в ячейку; защитный — отдельно.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ЭКРАН 3. СХВАТКА И РАЗБОР ============ -->
+    <section class="screen" id="screen-3" data-variant="летопись" data-od-id="screen-razbor">
+      <div class="screen-note">
+        <p class="screen-no">Экран 3 · после боя</p>
+        <h2>Схватка и разбор</h2>
+        <p class="lead">Сервер считает бой целиком и отдаёт запись. Запись проигрывается на x1–x4 и проматывается — перемотка бесплатна для всех.</p>
+        <ul class="notes">
+          <li>Строка плана, что сработала, <b>подсвечена в журнале</b>.</li>
+          <li>Разбор различает «не успел отреагировать» и «условие не сработало» — запаздывание реакции есть у всех и правилом не считается.</li>
+          <li><b>Доля</b> показана прозрачно: «доля: +7%».</li>
+          <li>Пометка на полях — упущенный момент со ссылкой на запись.</li>
+          <li>Подписчик «Кормления» может открыть результат сразу, не заходя в сцену.</li>
+        </ul>
+      </div>
+      <div class="shot">
+        <div class="g">
+          <div class="gbar">
+            <span class="gbar-label">Арена · запись боя · сид 8841</span>
+            <span class="gbar-label">шаг 0,02 с · лимит 90 с</span>
+          </div>
+          <div class="bt-top">
+            <span class="bt-res">Победа <small>· 0:38</small></span>
+            <span class="rating-delta">Рейтинг <b>1012 → 1030 (+18)</b> · Велеслав 1043 → 1025</span>
+          </div>
+          <div class="stage">
+            <div class="fighter">
+              <h3>Ратибор · Витязь</h3>
+              <div class="hbar"><span class="hfill" style="width:50%"></span><span class="tk" style="left:25%"></span><span class="tk" style="left:50%"></span><span class="tk" style="left:75%"></span></div>
+              <div class="hp-num"><span>511</span><span>1019</span></div>
+              <div class="rbar"><span class="rfill" style="width:74%"></span></div>
+              <div class="rlabel"><span>Ярость</span><span>74 / 100</span></div>
+              <div class="statuses"><span class="st-chip good">Стеною встать · до 0:29</span><span class="st-chip good">Натиск · до 0:15</span></div>
+            </div>
+            <div class="vs">кадр 0:28 · воспроизведение</div>
+            <div class="fighter">
+              <h3>Велеслав · Волхв</h3>
+              <div class="hbar"><span class="hfill" style="width:13%"></span><span class="tk" style="left:25%"></span><span class="tk" style="left:50%"></span><span class="tk" style="left:75%"></span></div>
+              <div class="hp-num"><span>96</span><span>705</span></div>
+              <div class="rbar"><span class="rfill" style="width:58%"></span></div>
+              <div class="rlabel"><span>Ярость</span><span>58 / 100</span></div>
+              <div class="statuses"><span class="st-chip bad">Оглушён · 1,5 с</span></div>
+            </div>
+          </div>
+          <div class="tl-wrap">
+            <div class="tl-controls">
+              <span class="speedseg"><span>×1</span><span>×2</span><span class="on">×4</span></span>
+              <span class="tl-note">перемотка бесплатна для всех</span>
+            </div>
+            <div class="tl">
+              <span class="ev ev-k" style="left:4.4%;height:22px"><span class="ev-dot"></span><span class="ev-lab">Срыв</span></span>
+              <span class="ev ev-o" style="left:7.8%;height:14px"><span class="ev-dot"></span><span class="ev-lab">Натиск</span></span>
+              <span class="ev" style="left:12.2%;height:16px"><span class="ev-dot"></span><span class="ev-lab">Сглаз</span></span>
+              <span class="ev ev-g" style="left:28.9%;height:20px"><span class="ev-dot"></span><span class="ev-lab">Щит</span></span>
+              <span class="ev ev-k" style="left:37.8%;height:24px"><span class="ev-dot"></span><span class="ev-lab">Без щита</span></span>
+              <span class="ev ev-g" style="left:42.2%;height:14px"><span class="ev-dot"></span><span class="ev-lab">Победа</span></span>
+              <span class="tl-min">0:00</span><span class="tl-max">1:30</span>
+            </div>
+          </div>
+          <div class="journal">
+            <div class="j-row hit"><time>0:04</time><span>Велеслав начал «Громовой удар» — сработала строка плана: «Треснуть — когда враг замахнулся на сильный приём».</span></div>
+            <div class="j-row hit"><time>0:05</time><span>«Треснуть» — срыв замаха. Громовой удар сорван, ярость вернётся при повторе через 3 с.</span></div>
+            <div class="j-row hit"><time>0:07</time><span>«Натиск» по условию «враг оглушён»: +25% урона на 8 с.</span></div>
+            <div class="j-row hit"><time>0:26</time><span>«Громовой удар» — «Стеною встать» приняла половину урона.</span></div>
+            <div class="j-row miss"><time>0:34</time><span>«Громовой удар» повторился — щита нет: «Стеною встать» на перезарядке до 0:42.</span></div>
+            <div class="j-row"><time>0:38</time><span>Здоровье Велеслава на нуле. Победа.</span></div>
+          </div>
+          <div class="parse">
+            <div class="panel">
+              <h3>Урон по приёмам</h3>
+              <div class="dmg-row"><div class="dmg-line"><span>Обычные удары</span><span class="cond-count">48% · 623</span></div><div class="dmg-bar"><span class="dmg-fill" style="width:48%"></span></div></div>
+              <div class="dmg-row"><div class="dmg-line"><span>«Треснуть»</span><span class="cond-count">28% · 364</span></div><div class="dmg-bar"><span class="dmg-fill kin" style="width:28%"></span></div></div>
+              <div class="dmg-row"><div class="dmg-line"><span>Удары в окно «Натиска»</span><span class="cond-count">24% · 312</span></div><div class="dmg-bar"><span class="dmg-fill" style="width:24%"></span></div></div>
+              <div class="dmg-row"><div class="dmg-line"><span>Доля боя</span><span class="cond-count">44 с</span></div><div class="dmg-bar"><span class="dmg-fill" style="width:44%"></span></div></div>
+            </div>
+            <div class="panel">
+              <h3>Сработавшие условия</h3>
+              <div class="dmg-row"><div class="dmg-line"><span>Треснуть · «враг замахнулся»</span><span class="cond-count">1 из 1</span></div></div>
+              <div class="dmg-row"><div class="dmg-line"><span>Стеною встать · «замах на Громовой»</span><span class="cond-count">1 из 2</span></div></div>
+              <div class="dmg-row"><div class="dmg-line"><span>Натиск · «враг оглушён»</span><span class="cond-count">1 из 1</span></div></div>
+              <div class="dmg-row"><div class="dmg-line"><span>Второе дыхание · «ниже 50%»</span><span class="cond-count">0 из 1</span></div></div>
+              <div class="dmg-row"><div class="dmg-line"><span>Заговорить кровь · «ниже 25%»</span><span class="cond-count">0 из 1</span></div></div>
+              <p class="margin-note">На 34-й секунде «Громовой удар» повторился, а «Стеною встать» стояла на перезарядке. Условие было верно — править стоит порядок лечения, а не стойку.</p>
+            </div>
+            <div class="panel">
+              <h3>Запись в летопись</h3>
+              <p style="margin:0;font-size:14px;line-height:1.55">Тихон (Удалец, 1062) взял у тебя реванш в четверг и проиграл его обратно. Против волхвов «Стеною» под Громовой стоит держать ближе к концу окна перезарядки.</p>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+                <span class="share-chip">доля: +7%</span>
+                <span class="share-chip">у Велеслава: −2%</span>
+                <span class="share-chip">запаздываний реакции не было</span>
+              </div>
+              <div class="btn-row" style="margin-top:12px">
+                <button class="btn" type="button"><svg class="icon"><use href="#i-quill"/></svg>Править план</button>
+                <button class="btn btn-primary" type="button"><svg class="icon"><use href="#i-arena"/></svg>Ещё вызов · 2/5</button>
+              </div>
+            </div>
+          </div>
+          <div class="parse-foot">
+            <span>Запаздываний реакции не было — запаздывание здесь правило игры, а не ошибка.</span>
+            <span>Реплеи общие: запись есть и у соперника.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="margin-top:70px;padding-top:20px;border-top:1px solid rgba(233,220,192,.18)">
+    <p style="margin:0;font-size:14px;line-height:1.6;color:var(--board-muted);max-width:78ch">Все числа и правила — из DESIGN.md от 6 декабря 2026 (стойки 9.3, условия 9.2, арена 11, доска 22.2, первый час 22.5). Имена героев и итоги боёв — мок-данные. Знаки классов и иконки — SVG-заглушки, не финальные иллюстрации: в игре — «арты плюс текст». Название игры рабочее, вопрос №9 реестра открыт.</p>
+  </footer>
+</div>
+</body>
+</html>
