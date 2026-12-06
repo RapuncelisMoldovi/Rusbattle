@@ -13,7 +13,17 @@ const app = Fastify({ logger: false });
 
 app.get('/api/classes', async () => ORDER.map(id => ({ id, name: NAMES[id] })));
 
-app.post('/api/battle', async (req, reply) => {
+// Схема тела: класс обязателен, стойка — одна из трёх; лишние поля отбрасываются.
+app.post('/api/battle', {
+  schema: {
+    body: {
+      type: 'object',
+      required: ['classId'],
+      properties: { classId: { type: 'string' }, stance: { type: 'string' } },
+      additionalProperties: false,
+    },
+  },
+}, async (req, reply) => {
   const body = (req.body ?? {}) as { classId?: string; stance?: Build['stance'] };
   const classId = body.classId ?? 'vitezya';
   if (!ORDER.includes(classId)) return reply.code(400).send({ error: 'нет такого класса' });
