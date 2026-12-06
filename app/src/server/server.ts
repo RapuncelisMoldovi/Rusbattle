@@ -51,7 +51,7 @@ app.post('/api/battle', {
   return {
     seed,
     winner: r.winner,
-    time: r.time,
+    time: Math.round(r.time * 100) / 100,
     wolvesAlive: r.survivors[1],
     hero: r.fighters.filter(f => f.side === 0).map(f => ({
       name: f.name,
