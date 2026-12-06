@@ -11,6 +11,19 @@ const STANCES = ['fierce', 'guard', 'tricky'];
 
 const app = Fastify({ logger: false });
 
+// Любая ошибка — одного вида: { error: { code, message } }; статус-код сохраняется.
+const fail = (code: string, message: string, status = 400) => Object.assign(new Error(message), { statusCode: status, code });
+app.setErrorHandler((err, _req, reply) => {
+  const e = err as Error & { statusCode?: number; code?: string };
+  const status = e.statusCode ?? 500;
+  reply.code(status).send({ error: { code: e.code ?? `ERR_${status}`, message: e.message } });
+});
+// «Не найдено» Fastify отправляет готовым телом мимо обработчика ошибок — ведём его туда же.
+app.setNotFoundHandler((req, _reply) => {
+  const { url, method } = req.raw;
+  throw fail('FST_ERR_NOT_FOUND', `Route ${method}:${url} not found`, 404);
+});
+
 app.get('/api/classes', async () => ORDER.map(id => ({ id, name: NAMES[id] })));
 
 // Схема тела: класс обязателен, стойка — одна из трёх; лишние поля отбрасываются.
@@ -23,11 +36,11 @@ app.post('/api/battle', {
       additionalProperties: false,
     },
   },
-}, async (req, reply) => {
+}, async (req, _reply) => {
   const body = (req.body ?? {}) as { classId?: string; stance?: Build['stance'] };
   const classId = body.classId ?? 'vitezya';
-  if (!ORDER.includes(classId)) return reply.code(400).send({ error: 'нет такого класса' });
-  if (body.stance !== undefined && !STANCES.includes(body.stance)) return reply.code(400).send({ error: 'нет такой стойки' });
+  if (!ORDER.includes(classId)) throw fail('BAD_CLASS', 'нет такого класса');
+  if (body.stance !== undefined && !STANCES.includes(body.stance)) throw fail('BAD_STANCE', 'нет такой стойки');
   const stance = body.stance;
   // Первый бой первого часа: план собран Ильёй (основной набор), волчья стая с Дороги на Карачарово.
   const hero: Build = { ...buildAt(classId, 0), stance };
