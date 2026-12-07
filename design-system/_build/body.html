@@ -39,13 +39,13 @@
       <a href="#how-to">Как добавить стори</a>
       <a href="#changelog">Изменения</a>
     </nav>
-    <p class="kit-ver">версия 0.4.0 · 6 декабря 2026</p>
+    <p class="kit-ver">версия 0.5.0 · 7 декабря 2026</p>
   </aside>
 
   <main class="kit-main">
     <header class="kit-intro">
       <p class="kit-eyebrow">Дизайн-система игры · рабочее направление «Гравюра»</p>
-      <p class="kit-lead">Живой каталог: каждый компонент — демо, состояния и разметка для копирования. Канонические правила — в <b>tokens.css / base.css / components.css</b>; эта страница собирается из них скриптом <b>_build/build.mjs</b>. Иконки и узор врастраются из рабочего борда «Гравюра», арты снаряжения копируются в <b>assets-gear/</b>. Иконки-арты (здоровье, злато, серебро, яхонт) рисуются кодом в <b>prototypes/Г-Гравюра/icons/</b>, отдельные файлы копируются в <b>assets-icons/</b>. Портреты классов копируются в <b>assets-portraits/</b>. Правила ведения — в <b>DESIGN.md</b> и в стори «Как добавить стори».</p>
+      <p class="kit-lead">Живой каталог: каждый компонент — демо, состояния и разметка для копирования. Канонические правила — в <b>tokens.css / base.css / components.css</b>; эта страница собирается из них скриптом <b>_build/build.mjs</b>. Узор врастраивается из рабочего борда «Гравюра»; арты снаряжения копируются в <b>assets-gear/</b>, иконки — растровый пак PNG из <b>prototypes/Г-Гравюра/icons/</b> — в <b>assets-icons/</b>. Портреты классов копируются в <b>assets-portraits/</b>. Правила ведения — в <b>DESIGN.md</b> и в стори «Как добавить стори».</p>
     </header>
 
     <!-- ================= ТОКЕНЫ ================= -->
@@ -130,64 +130,67 @@
       <article class="story-note">
         <p class="story-group">Токены</p>
         <h2>Иконки</h2>
-        <p class="story-use">Два словаря. <b>Линия</b> — моно-линия SVG 24-сетки, штрих 1.6 (крупные 1.3), <code>currentColor</code>: иконка красится текстом. Размеры: <code>.icon</code> 15, <code>.icon-lg</code> 18, <code>.icon-xl</code> 30. <b>Арты</b> — объёмные знаки 32-сетки со своей палитрой материалов: здоровье, злато, серебро, яхонт. Цветом текста не красятся; размеры <code>.ico</code> 18, <code>.ico-sm</code> 15 (минимум), <code>.ico-lg</code> 30. Арты стоят только там, где знак обозначает ресурс игрока (здоровье, валюта); навигация и служебные знаки — линией. Все иконки — <code>aria-hidden</code>, значение рядом словом. Словарь врастрается из рабочего борда при сборке.</p>
+        <p class="story-use">Один словарь — 35 растровых знаков PNG 64×64 со своей палитрой: объёмные, с тёмно-коричневым контуром и cel-шейдингом. Цветом текста не красятся; состояние показывает фильтр: полноцвет — активная и ресурсы игрока, <code>--icon-idle</code> — неактивная навигация, <code>--icon-off</code> — недоступно. Размеры: <code>.icon</code> 15 (минимум), <code>.icon-lg</code> 18, <code>.icon-xl</code> 30. Все иконки декоративные — <code>alt=""</code>, значение рядом словом. Исходники — <code>prototypes/Г-Гравюра/icons/</code>; при сборке копируются в <code>assets-icons/</code>.</p>
       </article>
       <div class="story-body">
         <div class="demo demo-plain">
-          <p class="ico-cap">Иконки-арты · объёмные, 32-сетка, свет сверху-слева</p>
-          <div class="ico-grid">
-            <div class="ico-card"><span class="ico-stage"><svg class="ico ico-lg" aria-hidden="true"><use href="#i-heart"/></svg></span><b>Здоровье</b><code>i-heart</code><span>полоса героя · 18</span></div>
-            <div class="ico-card"><span class="ico-stage"><svg class="ico ico-lg" aria-hidden="true"><use href="#i-gold"/></svg></span><b>Злато</b><code>i-gold</code><span>кошелёк · 18</span></div>
-            <div class="ico-card"><span class="ico-stage"><svg class="ico ico-lg" aria-hidden="true"><use href="#i-silver"/></svg></span><b>Серебро</b><code>i-silver</code><span>кошелёк · 18 · плитка дара · 15</span></div>
-            <div class="ico-card"><span class="ico-stage"><svg class="ico ico-lg" aria-hidden="true"><use href="#i-gem"/></svg></span><b>Яхонт</b><code>i-gem</code><span>кошелёк · 18</span></div>
+          <p class="ico-cap">Словарь · файл = имя знака</p>
+          <div class="icon-grid">
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/heart.png" alt=""></span><b>Здоровье</b><a class="icon-file" href="assets-icons/heart.png"><code>heart.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/flame.png" alt=""></span><b>Ярость</b><a class="icon-file" href="assets-icons/flame.png"><code>flame.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/gold.png" alt=""></span><b>Злато</b><a class="icon-file" href="assets-icons/gold.png"><code>gold.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/silver.png" alt=""></span><b>Серебро</b><a class="icon-file" href="assets-icons/silver.png"><code>silver.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/gem.png" alt=""></span><b>Яхонт</b><a class="icon-file" href="assets-icons/gem.png"><code>gem.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/sword.png" alt=""></span><b>меч</b><a class="icon-file" href="assets-icons/sword.png"><code>sword.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/shield.png" alt=""></span><b>щит</b><a class="icon-file" href="assets-icons/shield.png"><code>shield.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/paw.png" alt=""></span><b>охота</b><a class="icon-file" href="assets-icons/paw.png"><code>paw.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/march.png" alt=""></span><b>поход</b><a class="icon-file" href="assets-icons/march.png"><code>march.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/arena.png" alt=""></span><b>арена</b><a class="icon-file" href="assets-icons/arena.png"><code>arena.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/den.png" alt=""></span><b>логово</b><a class="icon-file" href="assets-icons/den.png"><code>den.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/crown.png" alt=""></span><b>босс</b><a class="icon-file" href="assets-icons/crown.png"><code>crown.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/quill.png" alt=""></span><b>перо</b><a class="icon-file" href="assets-icons/quill.png"><code>quill.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/scroll.png" alt=""></span><b>свиток</b><a class="icon-file" href="assets-icons/scroll.png"><code>scroll.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/fire.png" alt=""></span><b>огонь</b><a class="icon-file" href="assets-icons/fire.png"><code>fire.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/bolt.png" alt=""></span><b>молния</b><a class="icon-file" href="assets-icons/bolt.png"><code>bolt.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/thread.png" alt=""></span><b>нить</b><a class="icon-file" href="assets-icons/thread.png"><code>thread.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/eye.png" alt=""></span><b>сглаз</b><a class="icon-file" href="assets-icons/eye.png"><code>eye.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/moon.png" alt=""></span><b>морок</b><a class="icon-file" href="assets-icons/moon.png"><code>moon.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/herbs.png" alt=""></span><b>травы</b><a class="icon-file" href="assets-icons/herbs.png"><code>herbs.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/house.png" alt=""></span><b>двор</b><a class="icon-file" href="assets-icons/house.png"><code>house.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/market.png" alt=""></span><b>витрина</b><a class="icon-file" href="assets-icons/market.png"><code>market.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/anvil.png" alt=""></span><b>кузня</b><a class="icon-file" href="assets-icons/anvil.png"><code>anvil.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/idol.png" alt=""></span><b>капище</b><a class="icon-file" href="assets-icons/idol.png"><code>idol.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/people.png" alt=""></span><b>дружина</b><a class="icon-file" href="assets-icons/people.png"><code>people.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/potion.png" alt=""></span><b>зелье</b><a class="icon-file" href="assets-icons/potion.png"><code>potion.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/clock.png" alt=""></span><b>время</b><a class="icon-file" href="assets-icons/clock.png"><code>clock.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/speed.png" alt=""></span><b>скорость</b><a class="icon-file" href="assets-icons/speed.png"><code>speed.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/staff.png" alt=""></span><b>посох</b><a class="icon-file" href="assets-icons/staff.png"><code>staff.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/ring.png" alt=""></span><b>оберег</b><a class="icon-file" href="assets-icons/ring.png"><code>ring.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/coat.png" alt=""></span><b>плащ</b><a class="icon-file" href="assets-icons/coat.png"><code>coat.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/spin.png" alt=""></span><b>крутка</b><a class="icon-file" href="assets-icons/spin.png"><code>spin.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/up.png" alt=""></span><b>вверх</b><a class="icon-file" href="assets-icons/up.png"><code>up.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/down.png" alt=""></span><b>вниз</b><a class="icon-file" href="assets-icons/down.png"><code>down.png</code></a></div>
+            <div class="icon-cell"><span class="icon-stage"><img class="icon icon-xl" src="assets-icons/check.png" alt=""></span><b>галочка</b><a class="icon-file" href="assets-icons/check.png"><code>check.png</code></a></div>
           </div>
-          <table class="ico-table" aria-label="Иконки-арты в размерах интерфейса">
-            <tr><th>Знак</th><th>Размеры · 30 / 18 / 15</th><th>18 на «коре»</th><th>18 в «углублении»</th><th>Файл</th></tr>
-            <tr><th><code>i-heart</code></th><td><svg class="ico ico-lg" aria-hidden="true"><use href="#i-heart"/></svg><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><svg class="ico ico-sm" aria-hidden="true"><use href="#i-heart"/></svg></td><td class="on-bark"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></td><td class="on-inset"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg></td><td><a class="ico-file" href="assets-icons/heart.svg">heart.svg</a></td></tr>
-            <tr><th><code>i-gold</code></th><td><svg class="ico ico-lg" aria-hidden="true"><use href="#i-gold"/></svg><svg class="ico" aria-hidden="true"><use href="#i-gold"/></svg><svg class="ico ico-sm" aria-hidden="true"><use href="#i-gold"/></svg></td><td class="on-bark"><svg class="ico" aria-hidden="true"><use href="#i-gold"/></svg></td><td class="on-inset"><svg class="ico" aria-hidden="true"><use href="#i-gold"/></svg></td><td><a class="ico-file" href="assets-icons/gold.svg">gold.svg</a></td></tr>
-            <tr><th><code>i-silver</code></th><td><svg class="ico ico-lg" aria-hidden="true"><use href="#i-silver"/></svg><svg class="ico" aria-hidden="true"><use href="#i-silver"/></svg><svg class="ico ico-sm" aria-hidden="true"><use href="#i-silver"/></svg></td><td class="on-bark"><svg class="ico" aria-hidden="true"><use href="#i-silver"/></svg></td><td class="on-inset"><svg class="ico" aria-hidden="true"><use href="#i-silver"/></svg></td><td><a class="ico-file" href="assets-icons/silver.svg">silver.svg</a></td></tr>
-            <tr><th><code>i-gem</code></th><td><svg class="ico ico-lg" aria-hidden="true"><use href="#i-gem"/></svg><svg class="ico" aria-hidden="true"><use href="#i-gem"/></svg><svg class="ico ico-sm" aria-hidden="true"><use href="#i-gem"/></svg></td><td class="on-bark"><svg class="ico" aria-hidden="true"><use href="#i-gem"/></svg></td><td class="on-inset"><svg class="ico" aria-hidden="true"><use href="#i-gem"/></svg></td><td><a class="ico-file" href="assets-icons/gem.svg">gem.svg</a></td></tr>
-          </table>
         </div>
         <div class="demo demo-plain">
-          <p class="ico-cap">Линейные · моно-линия 24-сетки, красятся цветом текста</p>
-          <div class="icon-grid">
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-sword"/></svg>меч</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-shield"/></svg>щит</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-paw"/></svg>охота</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-march"/></svg>поход</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-arena"/></svg>арена</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-den"/></svg>логово</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-crown"/></svg>босс</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-quill"/></svg>перо</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-scroll"/></svg>свиток</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-flame"/></svg>ярость</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-bolt"/></svg>молния</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-thread"/></svg>нить</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-eye"/></svg>сглаз</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-moon"/></svg>морок</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-herbs"/></svg>травы</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-house"/></svg>двор</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-market"/></svg>витрина</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-anvil"/></svg>кузня</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-idol"/></svg>капище</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-people"/></svg>дружина</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-potion"/></svg>зелье</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-clock"/></svg>время</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-speed"/></svg>скорость</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-staff"/></svg>посох</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-ring"/></svg>оберег</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-coat"/></svg>плащ</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-spin"/></svg>крутка</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-up"/></svg>вверх</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-down"/></svg>вниз</div>
-            <div class="icon-cell"><svg class="icon icon-lg"><use href="#i-check"/></svg>галочка</div>
+          <p class="ico-cap">Размеры 30 / 18 / 15 и состояния</p>
+          <div class="icon-scroll">
+          <table class="icon-table" aria-label="Иконки в размерах и состояниях интерфейса">
+            <tr><th>Знак</th><th>30 / 18 / 15</th><th>18 на «коре»</th><th>18 в «углублении»</th><th>Неактивная</th><th>Недоступна</th></tr>
+            <tr><th>Злато</th><td><img class="icon icon-xl" src="assets-icons/gold.png" alt=""><img class="icon icon-lg" src="assets-icons/gold.png" alt=""><img class="icon" src="assets-icons/gold.png" alt=""></td><td class="on-bark"><img class="icon icon-lg" src="assets-icons/gold.png" alt=""></td><td class="on-inset"><img class="icon icon-lg" src="assets-icons/gold.png" alt=""></td><td><img class="icon icon-lg" src="assets-icons/gold.png" alt="" style="filter:var(--icon-idle)"></td><td><img class="icon icon-lg" src="assets-icons/gold.png" alt="" style="filter:var(--icon-off)"></td></tr>
+            <tr><th>Здоровье</th><td><img class="icon icon-xl" src="assets-icons/heart.png" alt=""><img class="icon icon-lg" src="assets-icons/heart.png" alt=""><img class="icon" src="assets-icons/heart.png" alt=""></td><td class="on-bark"><img class="icon icon-lg" src="assets-icons/heart.png" alt=""></td><td class="on-inset"><img class="icon icon-lg" src="assets-icons/heart.png" alt=""></td><td><img class="icon icon-lg" src="assets-icons/heart.png" alt="" style="filter:var(--icon-idle)"></td><td><img class="icon icon-lg" src="assets-icons/heart.png" alt="" style="filter:var(--icon-off)"></td></tr>
+            <tr><th>меч</th><td><img class="icon icon-xl" src="assets-icons/sword.png" alt=""><img class="icon icon-lg" src="assets-icons/sword.png" alt=""><img class="icon" src="assets-icons/sword.png" alt=""></td><td class="on-bark"><img class="icon icon-lg" src="assets-icons/sword.png" alt=""></td><td class="on-inset"><img class="icon icon-lg" src="assets-icons/sword.png" alt=""></td><td><img class="icon icon-lg" src="assets-icons/sword.png" alt="" style="filter:var(--icon-idle)"></td><td><img class="icon icon-lg" src="assets-icons/sword.png" alt="" style="filter:var(--icon-off)"></td></tr>
+            <tr><th>охота</th><td><img class="icon icon-xl" src="assets-icons/paw.png" alt=""><img class="icon icon-lg" src="assets-icons/paw.png" alt=""><img class="icon" src="assets-icons/paw.png" alt=""></td><td class="on-bark"><img class="icon icon-lg" src="assets-icons/paw.png" alt=""></td><td class="on-inset"><img class="icon icon-lg" src="assets-icons/paw.png" alt=""></td><td><img class="icon icon-lg" src="assets-icons/paw.png" alt="" style="filter:var(--icon-idle)"></td><td><img class="icon icon-lg" src="assets-icons/paw.png" alt="" style="filter:var(--icon-off)"></td></tr>
+            <tr><th>вверх</th><td><img class="icon icon-xl" src="assets-icons/up.png" alt=""><img class="icon icon-lg" src="assets-icons/up.png" alt=""><img class="icon" src="assets-icons/up.png" alt=""></td><td class="on-bark"><img class="icon icon-lg" src="assets-icons/up.png" alt=""></td><td class="on-inset"><img class="icon icon-lg" src="assets-icons/up.png" alt=""></td><td><img class="icon icon-lg" src="assets-icons/up.png" alt="" style="filter:var(--icon-idle)"></td><td><img class="icon icon-lg" src="assets-icons/up.png" alt="" style="filter:var(--icon-off)"></td></tr>
+            <tr><th>галочка</th><td><img class="icon icon-xl" src="assets-icons/check.png" alt=""><img class="icon icon-lg" src="assets-icons/check.png" alt=""><img class="icon" src="assets-icons/check.png" alt=""></td><td class="on-bark"><img class="icon icon-lg" src="assets-icons/check.png" alt=""></td><td class="on-inset"><img class="icon icon-lg" src="assets-icons/check.png" alt=""></td><td><img class="icon icon-lg" src="assets-icons/check.png" alt="" style="filter:var(--icon-idle)"></td><td><img class="icon icon-lg" src="assets-icons/check.png" alt="" style="filter:var(--icon-off)"></td></tr>
+          </table>
           </div>
         </div>
-        <pre class="snippet">&lt;svg class="icon icon-lg" aria-hidden="true"&gt;&lt;use href="#i-sword"/&gt;&lt;/svg&gt;
-&lt;svg class="ico" aria-hidden="true"&gt;&lt;use href="#i-gold"/&gt;&lt;/svg&gt;12 злат
-линия: .icon 15 · .icon-lg 18 · .icon-xl 30
-арты:  .ico 18 · .ico-sm 15 · .ico-lg 30</pre>
+        <pre class="snippet">&lt;img class="icon icon-lg" src="assets-icons/sword.png" alt=""&gt;
+&lt;img class="icon icon-lg" src="assets-icons/gold.png" alt=""&gt;12 злат
+размеры: .icon 15 (минимум) · .icon-lg 18 · .icon-xl 30
+состояния: полноцвет · --icon-idle · --icon-off</pre>
       </div>
     </section>
 
@@ -230,7 +233,7 @@
               <span class="gtop-side"><span class="nw"><b>Ратибор</b> · Витязь · 12-й</span><span class="xp-line nw">опыт <b>2 140 / 3 020</b><span class="xp-bar" aria-hidden="true"><span class="xp-fill" style="width:71%"></span></span></span></span>
               <span class="gs-title"><svg width="24" height="10" aria-hidden="true"><use href="#orn"/></svg>Двор<svg width="24" height="10" aria-hidden="true"><use href="#orn"/></svg></span>
               <span class="gtop-side right">
-                <span class="wallet"><span><svg class="ico" aria-hidden="true"><use href="#i-gold"/></svg>12 злат</span><span><svg class="ico" aria-hidden="true"><use href="#i-silver"/></svg>40 сер</span><span><svg class="ico" aria-hidden="true"><use href="#i-gem"/></svg>36 яхонтов</span></span>
+                <span class="wallet"><span><img class="icon icon-lg" src="assets-icons/gold.png" alt="">12 злат</span><span><img class="icon icon-lg" src="assets-icons/silver.png" alt="">40 сер</span><span><img class="icon icon-lg" src="assets-icons/gem.png" alt="">36 яхонтов</span></span>
                 <span>день 9-й · среда · до сброса <b>7 ч 12 м</b></span>
               </span>
             </div>
@@ -249,13 +252,13 @@
                 <h3 class="pnl-h">Дневная доска</h3>
                 <div class="pnl-b">
                   <ul class="board-l">
-                    <li><svg class="icon icon-lg" aria-hidden="true"><use href="#i-paw"/></svg><span class="bn">Охота<small>Дорога на Карачарово</small></span><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="cnt">2 / 3</span></li>
-                    <li><svg class="icon icon-lg" aria-hidden="true"><use href="#i-arena"/></svg><span class="bn">Арена<small>пять атак</small></span><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="cnt">3 / 5</span></li>
+                    <li><img class="icon icon-lg" src="assets-icons/paw.png" alt=""><span class="bn">Охота<small>Дорога на Карачарово</small></span><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="cnt">2 / 3</span></li>
+                    <li><img class="icon icon-lg" src="assets-icons/arena.png" alt=""><span class="bn">Арена<small>пять атак</small></span><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="cnt">3 / 5</span></li>
                   </ul>
                 </div>
               </section>
               <section class="pnl a-fighter">
-                <h3 class="pnl-h"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Боец</h3>
+                <h3 class="pnl-h"><img class="icon" src="assets-icons/shield.png" alt="">Боец</h3>
                 <div class="pnl-b">
                   <div class="hero-row">
                     <img class="portrait" src="assets-portraits/class_vityaz_m_portrait_512x512.png" width="64" height="64" alt="Витязь — портрет класса">
@@ -265,9 +268,9 @@
               </section>
             </div>
             <nav class="abar" aria-label="Разделы игры">
-              <a class="abtn on" href="#frame" aria-current="page"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-house"/></svg>Двор</a>
-              <button type="button" class="abtn" data-todo="Экран «Охота» в этот концепт не входит: здесь Двор, Наставления и Разбор."><svg class="icon icon-lg" aria-hidden="true"><use href="#i-paw"/></svg>Охота<small>2/3</small></button>
-              <button type="button" class="abtn" data-todo="Экран «Витрина» в этот концепт не входит: здесь Двор, Наставления и Разбор."><svg class="icon icon-lg" aria-hidden="true"><use href="#i-market"/></svg>Витрина</button>
+              <a class="abtn on" href="#frame" aria-current="page"><img class="icon icon-lg" src="assets-icons/house.png" alt="">Двор</a>
+              <button type="button" class="abtn" data-todo="Экран «Охота» в этот концепт не входит: здесь Двор, Наставления и Разбор."><img class="icon icon-lg" src="assets-icons/paw.png" alt="">Охота<small>2/3</small></button>
+              <button type="button" class="abtn" data-todo="Экран «Витрина» в этот концепт не входит: здесь Двор, Наставления и Разбор."><img class="icon icon-lg" src="assets-icons/market.png" alt="">Витрина</button>
             </nav>
           </div>
         </div>
@@ -284,7 +287,7 @@
       <article class="story-note">
         <p class="story-group">Каркас</p>
         <h2>Шапка</h2>
-        <p class="story-use">Одна на всех экранах: <b>кто я и опыт</b> · <b>название экрана</b> с орнаментом · <b>кошелёк и день</b>. Три колонки <code>.gtop</code>; правая прижата вправо. Числа — моно с <code>tabular-nums</code>. В кошельке каждая валюта стоит со своим знаком: злато, серебро и яхонт — иконки-арты (<code>.ico</code>, 18px); слово-название рядом со знаком. На узкой рамке шапка собирается в столбец по центру. Опыт-полоса декоративная — само число рядом.</p>
+        <p class="story-use">Одна на всех экранах: <b>кто я и опыт</b> · <b>название экрана</b> с орнаментом · <b>кошелёк и день</b>. Три колонки <code>.gtop</code>; правая прижата вправо. Числа — моно с <code>tabular-nums</code>. В кошельке каждая валюта стоит со своим знаком: злато, серебро и яхонт — знаки PNG (<code>.icon-lg</code>, 18px); слово-название рядом со знаком. На узкой рамке шапка собирается в столбец по центру. Опыт-полоса декоративная — само число рядом.</p>
       </article>
       <div class="story-body">
         <div class="demo demo-slim" style="padding:0">
@@ -293,7 +296,7 @@
             <span class="gtop-side"><span class="nw"><b>Ратибор</b> · Витязь · 12-й</span><span class="xp-line nw">опыт <b>2 140 / 3 020</b><span class="xp-bar" aria-hidden="true"><span class="xp-fill" style="width:71%"></span></span></span></span>
             <span class="gs-title"><svg width="24" height="10" aria-hidden="true"><use href="#orn"/></svg>Наставления<svg width="24" height="10" aria-hidden="true"><use href="#orn"/></svg></span>
             <span class="gtop-side right">
-              <span class="wallet"><span><svg class="ico" aria-hidden="true"><use href="#i-gold"/></svg>12 злат</span><span><svg class="ico" aria-hidden="true"><use href="#i-silver"/></svg>40 сер</span><span><svg class="ico" aria-hidden="true"><use href="#i-gem"/></svg>36 яхонтов</span></span>
+              <span class="wallet"><span><img class="icon icon-lg" src="assets-icons/gold.png" alt="">12 злат</span><span><img class="icon icon-lg" src="assets-icons/silver.png" alt="">40 сер</span><span><img class="icon icon-lg" src="assets-icons/gem.png" alt="">36 яхонтов</span></span>
               <span>день 9-й · среда · до сброса <b>7 ч 12 м</b></span>
             </span>
           </div>
@@ -316,7 +319,7 @@
       <div class="story-body">
         <div class="demo demo-slim">
           <div class="pnl">
-            <h3 class="pnl-h"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Защитный план<span class="sub">· на ночной вызов</span></h3>
+            <h3 class="pnl-h"><img class="icon" src="assets-icons/shield.png" alt="">Защитный план<span class="sub">· на ночной вызов</span></h3>
             <div class="pnl-b">
               <div class="drow"><i>Стоит с</i><span class="lead"></span><b class="plain">8-го дня</b></div>
               <div class="drow"><i>Срок смены</i><span class="lead"></span><b class="plain">24 часа</b></div>
@@ -326,7 +329,7 @@
           </div>
         </div>
         <pre class="snippet">&lt;section class="pnl"&gt;
-  &lt;h3 class="pnl-h"&gt;&lt;svg class="icon"&gt;&lt;use href="#i-shield"/&gt;&lt;/svg&gt;Защитный план&lt;span class="sub"&gt;· на ночной вызов&lt;/span&gt;&lt;/h3&gt;
+  &lt;h3 class="pnl-h"&gt;&lt;img class="icon" src="assets-icons/shield.png" alt=""&gt;Защитный план&lt;span class="sub"&gt;· на ночной вызов&lt;/span&gt;&lt;/h3&gt;
   &lt;div class="pnl-b"&gt;…строки .drow с точечными лидерами…&lt;/div&gt;
 &lt;/section&gt;</pre>
       </div>
@@ -337,7 +340,7 @@
       <article class="story-note">
         <p class="story-group">Компоненты</p>
         <h2>Герой</h2>
-        <p class="story-use">Портрет класса — квадрат 1:1, 64×64 (<code>.portrait</code>): арт класса вплотную к рамке, alt «класс — портрет класса»; имя и мета. Полосы — <code>.bar-row</code>: иконка (здоровье — объёмное сердце <code>.ico</code>, ярость — линия <code>.icon</code>) + полоса с <b>счётчиком внутри</b> (слово-подпись скрыто — <code>.vh</code>, читается скринридером); здоровье <code>.hp</code> кровью, ярость <code>.rg</code> тлеющим. Статы — строки <code>.drow</code> с точечными лидерами; выделенное значение латунью (<code>b</code> без <code>.plain</code>).</p>
+        <p class="story-use">Портрет класса — квадрат 1:1, 64×64 (<code>.portrait</code>): арт класса вплотную к рамке, alt «класс — портрет класса»; имя и мета. Полосы — <code>.bar-row</code>: иконка (здоровье — сердце, ярость — пламя; <code>.icon-lg</code>) + полоса с <b>счётчиком внутри</b> (слово-подпись скрыто — <code>.vh</code>, читается скринридером); здоровье <code>.hp</code> кровью, ярость <code>.rg</code> тлеющим. Статы — строки <code>.drow</code> с точечными лидерами; выделенное значение латунью (<code>b</code> без <code>.plain</code>).</p>
       </article>
       <div class="story-body">
         <div class="demo demo-slim">
@@ -347,8 +350,8 @@
               <div><p class="p-name">Ратибор</p><p class="p-meta">Витязь · 12-й · Вече · «Ратники»</p></div>
             </div>
             <div class="gap">
-              <div class="bar-row"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="vh">Здоровье</span><span class="gbar"><span class="gtrack" aria-hidden="true"><span class="gfill hp" style="width:100%"></span></span><span class="gnum">1019/1019</span></span></div>
-              <div class="bar-row"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg><span class="vh">Ярость</span><span class="gbar"><span class="gtrack" aria-hidden="true"><span class="gfill rg" style="width:20%"></span></span><span class="gnum">20/100</span></span></div>
+              <div class="bar-row"><img class="icon icon-lg" src="assets-icons/heart.png" alt=""><span class="vh">Здоровье</span><span class="gbar"><span class="gtrack" aria-hidden="true"><span class="gfill hp" style="width:100%"></span></span><span class="gnum">1019/1019</span></span></div>
+              <div class="bar-row"><img class="icon icon-lg" src="assets-icons/flame.png" alt=""><span class="vh">Ярость</span><span class="gbar"><span class="gtrack" aria-hidden="true"><span class="gfill rg" style="width:20%"></span></span><span class="gnum">20/100</span></span></div>
             </div>
             <div class="gap-s">
               <div class="drow"><i>Сила</i><span class="lead"></span><b class="plain">64</b></div>
@@ -387,7 +390,7 @@
   &lt;div&gt;&lt;p class="p-name"&gt;Ратибор&lt;/p&gt;&lt;p class="p-meta"&gt;Витязь · 12-й&lt;/p&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;div class="bar-row"&gt;
-  &lt;svg class="ico"&gt;&lt;use href="#i-heart"/&gt;&lt;/svg&gt;&lt;span class="vh"&gt;Здоровье&lt;/span&gt;
+  &lt;img class="icon icon-lg" src="assets-icons/heart.png" alt=""&gt;&lt;span class="vh"&gt;Здоровье&lt;/span&gt;
   &lt;span class="gbar"&gt;&lt;span class="gtrack" aria-hidden="true"&gt;&lt;span class="gfill hp" style="width:100%"&gt;&lt;/span&gt;&lt;/span&gt;
   &lt;span class="gnum"&gt;1019/1019&lt;/span&gt;&lt;/span&gt;
 &lt;/div&gt;
@@ -463,22 +466,22 @@
       <article class="story-note">
         <p class="story-group">Компоненты</p>
         <h2>Дневная доска</h2>
-        <p class="story-use">Чек-лист дня (термин глоссария, 22.1). Строка <code>.board-l li</code>: иконка, дело с уточнением, зубцы-попытки <code>.pips</code> (залитые — сделано) и счёт «2 / 3». Недоступное сегодня — <code>li.off</code> («пт–вс»). Итог дня или расписание — <code>.foot</code> под списком. Счётчик читается и цветом, и текстом.</p>
+        <p class="story-use">Чек-лист дня (термин глоссария, 22.1). Строка <code>.board-l li</code>: иконка (приглушена — <code>--icon-off</code>), дело с уточнением, зубцы-попытки <code>.pips</code> (залитые — сделано) и счёт «2 / 3». Недоступное сегодня — <code>li.off</code> («пт–вс»). Итог дня или расписание — <code>.foot</code> под списком. Счётчик читается и цветом, и текстом.</p>
       </article>
       <div class="story-body">
         <div class="demo demo-slim">
           <div class="pnl"><div class="pnl-b">
             <ul class="board-l">
-              <li><svg class="icon icon-lg" aria-hidden="true"><use href="#i-paw"/></svg><span class="bn">Охота<small>Дорога на Карачарово</small></span><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="cnt">2 / 3</span></li>
-              <li><svg class="icon icon-lg" aria-hidden="true"><use href="#i-march"/></svg><span class="bn">Поход<small>Болото за Окой</small></span><span class="pips" aria-hidden="true"><i></i></span><span class="cnt">0 / 1</span></li>
-              <li><svg class="icon icon-lg" aria-hidden="true"><use href="#i-arena"/></svg><span class="bn">Арена<small>пять атак</small></span><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="cnt">3 / 5</span></li>
-              <li><svg class="icon icon-lg" aria-hidden="true"><use href="#i-den"/></svg><span class="bn">Логово Атамана<small>раз в неделю</small></span><span class="pips" aria-hidden="true"><i></i></span><span class="cnt">0 / 1</span></li>
-              <li class="off"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-crown"/></svg><span class="bn">Мировой босс<small>Морской царь</small></span><span class="cnt off">пт–вс</span></li>
+              <li><img class="icon icon-lg" src="assets-icons/paw.png" alt=""><span class="bn">Охота<small>Дорога на Карачарово</small></span><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="cnt">2 / 3</span></li>
+              <li><img class="icon icon-lg" src="assets-icons/march.png" alt=""><span class="bn">Поход<small>Болото за Окой</small></span><span class="pips" aria-hidden="true"><i></i></span><span class="cnt">0 / 1</span></li>
+              <li><img class="icon icon-lg" src="assets-icons/arena.png" alt=""><span class="bn">Арена<small>пять атак</small></span><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="cnt">3 / 5</span></li>
+              <li><img class="icon icon-lg" src="assets-icons/den.png" alt=""><span class="bn">Логово Атамана<small>раз в неделю</small></span><span class="pips" aria-hidden="true"><i></i></span><span class="cnt">0 / 1</span></li>
+              <li class="off"><img class="icon icon-lg" src="assets-icons/crown.png" alt=""><span class="bn">Мировой босс<small>Морской царь</small></span><span class="cnt off">пт–вс</span></li>
             </ul>
             <p class="foot">Пятница — объявление босса · суббота — уличный вечер дружин</p>
           </div></div>
         </div>
-        <pre class="snippet">&lt;li&gt;&lt;svg class="icon icon-lg"&gt;&lt;use href="#i-paw"/&gt;&lt;/svg&gt;
+        <pre class="snippet">&lt;li&gt;&lt;img class="icon icon-lg" src="assets-icons/paw.png" alt=""&gt;
   &lt;span class="bn"&gt;Охота&lt;small&gt;Дорога на Карачарово&lt;/small&gt;&lt;/span&gt;
   &lt;span class="pips"&gt;&lt;i class="on"&gt;&lt;/i&gt;&lt;i class="on"&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
   &lt;span class="cnt"&gt;2 / 3&lt;/span&gt;&lt;/li&gt;</pre>
@@ -512,19 +515,19 @@
       <article class="story-note">
         <p class="story-group">Компоненты</p>
         <h2>Дар за вход</h2>
-        <p class="story-use">Семь плиток цикла (22.3): взятое — <code>.got</code> с галочкой, сегодняшний — <code>.now</code> в латунной раме, седьмой — <code>.spin</code> (крутка). Под плитками — что сегодня и кнопка «Забрать»; после взятия плитка переходит в «взято», кнопка гаснет. Иконка содержимого на каждой плитке: валюта — иконкой-артом в минимуме 15px (<code>.ico</code>), остальное — линией 12px.</p>
+        <p class="story-use">Семь плиток цикла (22.3): взятое — <code>.got</code> с галочкой, сегодняшний — <code>.now</code> в латунной раме, седьмой — <code>.spin</code> (крутка). Под плитками — что сегодня и кнопка «Забрать»; после взятия плитка переходит в «взято», кнопка гаснет. Иконка содержимого на каждой плитке — 15px, минимум для растрового знака: на будущих приглушена (<code>--icon-off</code>), на взятой, сегодняшней и крутке — полноцвет.</p>
       </article>
       <div class="story-body">
         <div class="demo demo-slim">
           <div class="pnl"><div class="pnl-b">
             <ol class="days">
-              <li class="got"><b>1</b><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></li>
-              <li class="got"><b>2</b><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></li>
-              <li class="got"><b>3</b><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></li>
-              <li class="now" id="gift-today"><b>4</b><svg class="icon" aria-hidden="true"><use href="#i-potion"/></svg></li>
-              <li><b>5</b><svg class="icon" aria-hidden="true"><use href="#i-herbs"/></svg></li>
-              <li><b>6</b><svg class="ico" aria-hidden="true"><use href="#i-silver"/></svg></li>
-              <li class="spin"><b>7</b><svg class="icon" aria-hidden="true"><use href="#i-spin"/></svg></li>
+              <li class="got"><b>1</b><img class="icon" src="assets-icons/check.png" alt=""></li>
+              <li class="got"><b>2</b><img class="icon" src="assets-icons/check.png" alt=""></li>
+              <li class="got"><b>3</b><img class="icon" src="assets-icons/check.png" alt=""></li>
+              <li class="now" id="gift-today"><b>4</b><img class="icon" src="assets-icons/potion.png" alt=""></li>
+              <li><b>5</b><img class="icon" src="assets-icons/herbs.png" alt=""></li>
+              <li><b>6</b><img class="icon icon-lg" src="assets-icons/silver.png" alt=""></li>
+              <li class="spin"><b>7</b><img class="icon" src="assets-icons/spin.png" alt=""></li>
             </ol>
             <div class="claim">
               <p class="note" id="gift-note">4-й день — сегодня: 2 зелья. 7-й — бесплатная крутка.</p>
@@ -534,9 +537,9 @@
           <p class="story-hint">Кнопка живая: после «Забрать» плитка переходит в «взято».</p>
         </div>
         <pre class="snippet">&lt;ol class="days"&gt;
-  &lt;li class="got"&gt;&lt;b&gt;1&lt;/b&gt;&lt;svg class="icon"&gt;&lt;use href="#i-check"/&gt;&lt;/svg&gt;&lt;/li&gt;
-  &lt;li class="now"&gt;&lt;b&gt;4&lt;/b&gt;&lt;svg class="icon"&gt;&lt;use href="#i-potion"/&gt;&lt;/svg&gt;&lt;/li&gt;
-  &lt;li class="spin"&gt;&lt;b&gt;7&lt;/b&gt;&lt;svg class="icon"&gt;&lt;use href="#i-spin"/&gt;&lt;/svg&gt;&lt;/li&gt;
+  &lt;li class="got"&gt;&lt;b&gt;1&lt;/b&gt;&lt;img class="icon" src="assets-icons/check.png" alt=""&gt;&lt;/li&gt;
+  &lt;li class="now"&gt;&lt;b&gt;4&lt;/b&gt;&lt;img class="icon" src="assets-icons/potion.png" alt=""&gt;&lt;/li&gt;
+  &lt;li class="spin"&gt;&lt;b&gt;7&lt;/b&gt;&lt;img class="icon" src="assets-icons/spin.png" alt=""&gt;&lt;/li&gt;
 &lt;/ol&gt;</pre>
       </div>
     </section>
@@ -545,22 +548,24 @@
       <article class="story-note">
         <p class="story-group">Компоненты</p>
         <h2>Лента действий</h2>
-        <p class="story-use">Общая навигация, одна на всех экранах: текущий раздел — <code>.on</code> с латунной плашкой снизу и <code>aria-current="page"</code>, счётчики — моно под словами. Разделов без экрана в концепте — кнопка с объявлением (см. «Объявления»). На узкой рамке: 4 кнопки по 3 колонки, остальные по 4.</p>
+        <p class="story-use">Общая навигация, одна на всех экранах: текущий раздел — <code>.on</code> с латунной плашкой снизу и <code>aria-current="page"</code>, подпись раздела — обычным регистром, не капсом, счётчики — моно под словами. Разделов без экрана в концепте — кнопка с объявлением (см. «Объявления»). На узкой рамке: 4 кнопки по 3 колонки, остальные по 4.</p>
       </article>
       <div class="story-body">
         <div class="demo demo-slim" style="padding:0">
+          <div class="gs">
           <nav class="abar" aria-label="Разделы игры">
-            <a class="abtn on" href="#actionbar" aria-current="page"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-house"/></svg>Двор</a>
-            <button type="button" class="abtn" data-todo="Экран «Охота» в этот концепт не входит: здесь Двор, Наставления и Разбор."><svg class="icon icon-lg" aria-hidden="true"><use href="#i-paw"/></svg>Охота<small>2/3</small></button>
-            <button type="button" class="abtn" data-todo="Экран «Поход» в этот концепт не входит: здесь Двор, Наставления и Разбор."><svg class="icon icon-lg" aria-hidden="true"><use href="#i-march"/></svg>Поход<small>0/1</small></button>
-            <a class="abtn" href="#frame"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-arena"/></svg>Арена<small>3/5</small></a>
-            <button type="button" class="abtn" data-todo="Экран «Витрина» в этот концепт не входит: здесь Двор, Наставления и Разбор."><svg class="icon icon-lg" aria-hidden="true"><use href="#i-market"/></svg>Витрина</button>
+            <a class="abtn on" href="#actionbar" aria-current="page"><img class="icon icon-lg" src="assets-icons/house.png" alt="">Двор</a>
+            <button type="button" class="abtn" data-todo="Экран «Охота» в этот концепт не входит: здесь Двор, Наставления и Разбор."><img class="icon icon-lg" src="assets-icons/paw.png" alt="">Охота<small>2/3</small></button>
+            <button type="button" class="abtn" data-todo="Экран «Поход» в этот концепт не входит: здесь Двор, Наставления и Разбор."><img class="icon icon-lg" src="assets-icons/march.png" alt="">Поход<small>0/1</small></button>
+            <a class="abtn" href="#frame"><img class="icon icon-lg" src="assets-icons/arena.png" alt="">Арена<small>3/5</small></a>
+            <button type="button" class="abtn" data-todo="Экран «Витрина» в этот концепт не входит: здесь Двор, Наставления и Разбор."><img class="icon icon-lg" src="assets-icons/market.png" alt="">Витрина</button>
           </nav>
+          </div>
         </div>
         <pre class="snippet">&lt;a class="abtn on" href="#dvor" aria-current="page"&gt;
-  &lt;svg class="icon icon-lg"&gt;&lt;use href="#i-house"/&gt;&lt;/svg&gt;Двор&lt;/a&gt;
+  &lt;img class="icon icon-lg" src="assets-icons/house.png" alt=""&gt;Двор&lt;/a&gt;
 &lt;button type="button" class="abtn"&gt;
-  &lt;svg class="icon icon-lg"&gt;&lt;use href="#i-paw"/&gt;&lt;/svg&gt;Охота&lt;small&gt;2/3&lt;/small&gt;&lt;/button&gt;</pre>
+  &lt;img class="icon icon-lg" src="assets-icons/paw.png" alt=""&gt;Охота&lt;small&gt;2/3&lt;/small&gt;&lt;/button&gt;</pre>
       </div>
     </section>
 
@@ -574,14 +579,14 @@
         <div class="demo demo-slim">
           <div class="pnl"><div class="pnl-b">
             <ul class="moves">
-              <li><svg class="icon icon-lg" aria-hidden="true"><use href="#i-bolt"/></svg><span class="mt"><b>Громовой удар</b><span class="tags"><span class="tag sr">срыв</span><span class="tag">скрыто</span></span></span></li>
-              <li><svg class="icon icon-lg" aria-hidden="true"><use href="#i-eye"/></svg><span class="mt"><b>Сглаз</b><span class="tags"><span class="tag">скрыто</span></span></span></li>
-              <li><svg class="icon icon-lg" aria-hidden="true"><use href="#i-moon"/></svg><span class="mt"><b>Морок</b><span class="tags"><span class="tag">скрыто</span></span></span></li>
+              <li><img class="icon icon-lg" src="assets-icons/bolt.png" alt=""><span class="mt"><b>Громовой удар</b><span class="tags"><span class="tag sr">срыв</span><span class="tag">скрыто</span></span></span></li>
+              <li><img class="icon icon-lg" src="assets-icons/eye.png" alt=""><span class="mt"><b>Сглаз</b><span class="tags"><span class="tag">скрыто</span></span></span></li>
+              <li><img class="icon icon-lg" src="assets-icons/moon.png" alt=""><span class="mt"><b>Морок</b><span class="tags"><span class="tag">скрыто</span></span></span></li>
             </ul>
             <p class="note gap-s">«Срыв» — приём, которым он ломает твой замах. На каких условиях срабатывает остальное — не видно.</p>
           </div></div>
         </div>
-        <pre class="snippet">&lt;li&gt;&lt;svg class="icon icon-lg"&gt;&lt;use href="#i-bolt"/&gt;&lt;/svg&gt;
+        <pre class="snippet">&lt;li&gt;&lt;img class="icon icon-lg" src="assets-icons/bolt.png" alt=""&gt;
   &lt;span class="mt"&gt;&lt;b&gt;Громовой удар&lt;/b&gt;
     &lt;span class="tags"&gt;&lt;span class="tag sr"&gt;срыв&lt;/span&gt;&lt;span class="tag"&gt;скрыто&lt;/span&gt;&lt;/span&gt;
   &lt;/span&gt;&lt;/li&gt;</pre>
@@ -598,9 +603,9 @@
         <div class="demo demo-slim">
           <div class="pnl"><div class="pnl-b">
             <div class="stance-sq" role="group" aria-label="Стойка" data-single>
-              <button type="button" class="sq on" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-sword"/></svg><b>Напор</b><small><span>урон ×1,15</span><span>получаемый ×1,10</span></small><small class="pick">выбрана</small></button>
-              <button type="button" class="sq" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><b>Глухая оборона</b><small><span>урон ×0,92</span><span>получаемый ×0,88</span></small><small class="pick">выбрана</small></button>
-              <button type="button" class="sq" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-quill"/></svg><b>Хитрый бой</b><small><span>урон ×1,01</span><span>реакция вдвое быстрее</span></small><small class="pick">выбрана</small></button>
+              <button type="button" class="sq on" aria-pressed="true"><img class="icon" src="assets-icons/sword.png" alt=""><b>Напор</b><small><span>урон ×1,15</span><span>получаемый ×1,10</span></small><small class="pick">выбрана</small></button>
+              <button type="button" class="sq" aria-pressed="false"><img class="icon" src="assets-icons/shield.png" alt=""><b>Глухая оборона</b><small><span>урон ×0,92</span><span>получаемый ×0,88</span></small><small class="pick">выбрана</small></button>
+              <button type="button" class="sq" aria-pressed="false"><img class="icon" src="assets-icons/quill.png" alt=""><b>Хитрый бой</b><small><span>урон ×1,01</span><span>реакция вдвое быстрее</span></small><small class="pick">выбрана</small></button>
             </div>
             <p class="note gap-s">Сменить можно до боя. Хитрый бой держит замах и короче стоит оглушённым.</p>
           </div></div>
@@ -608,7 +613,7 @@
         </div>
         <pre class="snippet">&lt;div class="stance-sq" role="group" aria-label="Стойка" data-single&gt;
   &lt;button type="button" class="sq on" aria-pressed="true"&gt;
-    &lt;svg class="icon"&gt;&lt;use href="#i-sword"/&gt;&lt;/svg&gt;
+    &lt;img class="icon" src="assets-icons/sword.png" alt=""&gt;
     &lt;b&gt;Напор&lt;/b&gt;&lt;small&gt;&lt;span&gt;урон ×1,15&lt;/span&gt;&lt;span&gt;получаемый ×1,10&lt;/span&gt;&lt;/small&gt;
     &lt;small class="pick"&gt;выбрана&lt;/small&gt;
   &lt;/button&gt;…&lt;/div&gt;</pre>
@@ -627,21 +632,21 @@
             <ol class="plan">
               <li>
                 <span class="order" aria-hidden="true">1.</span>
-                <svg class="icon" aria-hidden="true"><use href="#i-sword"/></svg>
+                <img class="icon" src="assets-icons/sword.png" alt="">
                 <div class="pb"><b>Треснуть</b><button type="button" class="cond" data-todo="Выбор условия — отдельный экран, в этот концепт он не входит.">когда враг замахнулся на сильный приём</button></div>
-                <div class="mv"><button type="button" class="up" aria-label="Треснуть — выше" disabled><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button><button type="button" class="down" aria-label="Треснуть — ниже"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button></div>
+                <div class="mv"><button type="button" class="up" aria-label="Треснуть — выше" disabled><img class="icon" src="assets-icons/up.png" alt=""></button><button type="button" class="down" aria-label="Треснуть — ниже"><img class="icon" src="assets-icons/down.png" alt=""></button></div>
               </li>
               <li>
                 <span class="order" aria-hidden="true">2.</span>
-                <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+                <img class="icon" src="assets-icons/shield.png" alt="">
                 <div class="pb"><b>Стеною встать</b><button type="button" class="cond" data-todo="Выбор условия — отдельный экран, в этот концепт он не входит.">когда враг замахнулся на «Громовой удар»</button></div>
-                <div class="mv"><button type="button" class="up" aria-label="Стеною встать — выше"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button><button type="button" class="down" aria-label="Стеною встать — ниже"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button></div>
+                <div class="mv"><button type="button" class="up" aria-label="Стеною встать — выше"><img class="icon" src="assets-icons/up.png" alt=""></button><button type="button" class="down" aria-label="Стеною встать — ниже"><img class="icon" src="assets-icons/down.png" alt=""></button></div>
               </li>
               <li>
                 <span class="order" aria-hidden="true">3.</span>
-                <svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg>
+                <img class="icon" src="assets-icons/fire.png" alt="">
                 <div class="pb"><b>Натиск</b><button type="button" class="cond" data-todo="Выбор условия — отдельный экран, в этот концепт он не входит.">когда враг оглушён или уязвим</button></div>
-                <div class="mv"><button type="button" class="up" aria-label="Натиск — выше"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button><button type="button" class="down" aria-label="Натиск — ниже"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button></div>
+                <div class="mv"><button type="button" class="up" aria-label="Натиск — выше"><img class="icon" src="assets-icons/up.png" alt=""></button><button type="button" class="down" aria-label="Натиск — ниже"><img class="icon" src="assets-icons/down.png" alt=""></button></div>
               </li>
               <li class="empty">
                 <span class="order" aria-hidden="true">4.</span>
@@ -654,7 +659,7 @@
         </div>
         <pre class="snippet">&lt;li&gt;
   &lt;span class="order" aria-hidden="true"&gt;1.&lt;/span&gt;
-  &lt;svg class="icon"&gt;&lt;use href="#i-sword"/&gt;&lt;/svg&gt;
+  &lt;img class="icon" src="assets-icons/sword.png" alt=""&gt;
   &lt;div class="pb"&gt;&lt;b&gt;Треснуть&lt;/b&gt;
     &lt;button type="button" class="cond"&gt;когда враг замахнулся…&lt;/button&gt;&lt;/div&gt;
   &lt;div class="mv"&gt;
@@ -721,7 +726,7 @@
           <div class="gs">
           <div class="tlstrip">
             <div class="tl-controls">
-              <span class="outcome"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Победа · 0:38</span>
+              <span class="outcome"><img class="icon" src="assets-icons/check.png" alt="">Победа · 0:38</span>
               <span class="tl-cap">запись боя · сид <b>8841</b></span>
               <span class="speedseg" role="group" aria-label="Скорость записи" data-single>
                 <button type="button" aria-pressed="false">×1</button><button type="button" aria-pressed="false">×2</button><button type="button" class="on" aria-pressed="true">×4</button>
@@ -818,7 +823,7 @@
             <section class="pnl a-frame">
               <h3 class="pnl-h">Схватка<span class="sub">· кадр <b id="fr-time">0:28</b></span></h3>
               <div class="pnl-b">
-                <div class="bar-row"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="vh">Здоровье</span><span class="gbar"><span class="gtrack" aria-hidden="true"><span class="gfill hp" id="fr-fill" style="width:14%"></span></span><span class="gnum" id="fr-num">96/705</span></span></div>
+                <div class="bar-row"><img class="icon icon-lg" src="assets-icons/heart.png" alt=""><span class="vh">Здоровье</span><span class="gbar"><span class="gtrack" aria-hidden="true"><span class="gfill hp" id="fr-fill" style="width:14%"></span></span><span class="gnum" id="fr-num">96/705</span></span></div>
                 <p class="statuses-g" id="fr-status"><span class="st-g bad">«Стеною встать»: перезарядка до 0:42</span></p>
               </div>
             </section>
@@ -858,9 +863,9 @@
           <li>Стиль компонента — в <b>components.css</b>, значения — только токенами из tokens.css.</li>
           <li>Стори сюда: <code>&lt;section class="story" id="…" data-story="Имя"&gt;</code> с колонкой-заметкой, демо и сниппетом; ссылку — в навигацию сбоку.</li>
           <li>Новые цвета и размеры — сначала токен, потом использование; «сырой» hex в компонентах запрещён.</li>
-          <li>Иконки и узор правятся в рабочем борде — стори-бук забирает их при сборке; арты снаряжения — в <code>assets-gear/</code> (копирует build.mjs).</li>
-          <li>Иконки-арты рисуются кодом: <code>prototypes/Г-Гравюра/icons/icons.mjs</code> → <code>node build.mjs</code> (dist/, лист превью) → <code>node sync.mjs</code> (символы в спрайт борда); файлы — в <code>assets-icons/</code>.</li>
-          <li>Портрет нового класса — квадратный арт 512×512 в <code>art/classes/</code> (<code>class_&lt;класс&gt;_&lt;m|f&gt;_portrait_512x512.png</code>); build.mjs скопирует его в <code>assets-portraits/</code> и в <code>portraits/<code> рядом с бордом</code>.</li>
+          <li>Узор правится в рабочем борде — стори-бук забирает его при сборке; арты снаряжения — в <code>assets-gear/</code>, иконки — в <code>assets-icons/</code> (копирует build.mjs).</li>
+          <li>Иконки — растровый пак PNG 64×64: сгенерированный лист режется <code>prototypes/Г-Гравюра/icons/slice.py</code> в <code>icons/</code> (промты и команды — в <code>icons/PROMPTS.md</code>); в разметке — <code>&lt;img class="icon" src="…" alt=""&gt;</code>.</li>
+          <li>Портрет нового класса — квадратный арт 512×512 в <code>art/classes/</code> (<code>class_&lt;класс&gt;_&lt;m|f&gt;_portrait_512x512.png</code>); build.mjs скопирует его в <code>assets-portraits/</code> и в <code>portraits/</code> рядом с бордом.</li>
           <li>Запись в «Изменения»: дата, что и зачем, метка NEW если расширение по аналогии.</li>
           <li>Прогнать: <code>node _build/build.mjs</code>, затем audit.mjs на ui-kit.html — must-fix 0 на 1440 и 390.</li>
         </ul>
@@ -880,6 +885,8 @@
       </article>
       <div class="story-body">
         <div class="demo demo-plain">
+          <div class="change-row"><span class="change-ver">0.5.0</span><span>7 дек 2026 · <b>BREAKING</b> — иконки стали растровыми: пак из 35 знаков PNG 64×64 (<code>prototypes/Г-Гравюра/icons/</code>) вместо SVG-спрайта и иконок-артов. В разметке — <code>&lt;img class="icon" src="…" alt=""&gt;</code>; одна шкала размеров — <code>.icon</code> 15 (минимум), <code>.icon-lg</code> 18, <code>.icon-xl</code> 30; классы <code>.ico*</code> и перекраска через <code>currentColor</code> ушли. Состояния — фильтром: <code>--icon-idle</code> (неактивная навигация), <code>--icon-off</code> (доска, будущие дары). Исходник — промты в <code>icons/PROMPTS.md</code>, нарезка — <code>icons/slice.py</code>. Подписи ленты действий — обычным регистром, не капсом.</span></div>
+          <div class="change-row"><span class="change-ver">0.4.1</span><span>6 дек 2026 · <b>NEW</b> — иконка-арт <code>i-flame</code> «Ярость»: пламя с горячим ядром в стилистике набора (<code>icons.mjs</code>), встал в шкалу ярости рядом с сердцем. Линейный знак пламени остался для метки типа приёма в плане боя под id <code>i-fire</code> («огонь»).</span></div>
           <div class="change-row"><span class="change-ver">0.4.0</span><span>6 дек 2026 · <b>NEW</b> — <code>.portrait</code>: рамка стала квадратной 1:1 (64×64 вместо 56×66), внутри — портретный арт класса (<code>img</code> 512×512) вместо знака-иконки. В стори «Герой» — весь набор портретов: 6 классов × 2 облика. Файлы — в <code>assets-portraits/</code> (копирует build.mjs).</span></div>
           <div class="change-row"><span class="change-ver">0.3.1</span><span>6 дек 2026 · <b>NEW</b> — иконка-арт <code>i-gem</code> «Яхонт»: гранёный синий камень, нарисован в том же инструменте (<code>icons.mjs</code>, материал <code>yahont</code>), встал в кошелёк шапки вместо линейного знака — здоровье и все три валюты теперь объёмные.</span></div>
           <div class="change-row"><span class="change-ver">0.3.0</span><span>6 дек 2026 · <b>NEW</b> — иконки-арты: объёмные <code>i-heart</code>, <code>i-gold</code>, <code>i-silver</code> из набора <code>prototypes/Г-Гравюра/icons/</code> встали в словарь борда вместо линейных и в интерфейс: сердце — полоса здоровья (18px), монеты — кошелёк шапки (у серебра появилась своя иконка), серебро — плитка дара (15px). Класс <code>.ico</code> (18, <code>.ico-sm</code> 15, <code>.ico-lg</code> 30); перенос из исходника — <code>icons/sync.mjs</code>, файлы — <code>assets-icons/</code>. Стори «Иконки» поделена на линию и арты; знак яхонта в кошельке и пламя ярости пока остаются линией — объёмных в наборе нет.</span></div>
@@ -993,7 +1000,7 @@
   if(claim)claim.addEventListener('click',function(){
     claim.disabled=true;claim.textContent='Взято';
     var today=document.getElementById('gift-today');
-    if(today){today.classList.remove('now');today.classList.add('got');today.innerHTML='<b>4</b><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>';}
+    if(today){today.classList.remove('now');today.classList.add('got');today.innerHTML='<b>4</b><img class="icon" src="assets-icons/check.png" alt="">';}
     var note=document.getElementById('gift-note');
     if(note)note.textContent='4-й день взят. Следующий дар — завтра.';
     say('Дар за 4-й день получен: 2 зелья.');

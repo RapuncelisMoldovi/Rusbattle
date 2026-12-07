@@ -27,6 +27,9 @@
   --rr:#7ca3d8;
   --rs:#b98ad8;
   --rl:#d9a23c;
+  /* иконки (растр PNG): состояние — фильтром, а не цветом текста */
+  --icon-idle:brightness(.78) saturate(.9);             /* неактивная навигация */
+  --icon-off:grayscale(1) brightness(.9) opacity(.7);   /* недоступно, нейтрально */
   --serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
   --mono:Consolas,"Lucida Console",Menlo,monospace;
   --ease:cubic-bezier(.2,0,0,1);
@@ -68,12 +71,9 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
 .gs{position:relative;background:var(--bark);border:1px solid var(--brass-dim);box-shadow:0 30px 70px rgba(0,0,0,.6);font-size:13px;line-height:1.5;color:var(--bone);container:gs / inline-size}
 .gs *{font-family:var(--serif)}
 .gs p{margin:0}
-.icon{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.icon{width:15px;height:15px;flex:none;object-fit:contain} /* PNG 64×64 из icons/, своя палитра; состояния — фильтром, минимум 15px */
 .icon-lg{width:18px;height:18px}
-/* иконки-арты: объёмные знаки 32-сетки со своей палитрой (icons/kit.mjs) — цветом текста не красятся, минимум 15px */
-.ico{width:18px;height:18px;flex:none}
-.ico-sm{width:15px;height:15px}
-.ico-lg{width:30px;height:30px}
+.icon-xl{width:30px;height:30px}
 
 /* шапка — одна на всех экранах: кто я и опыт | название экрана | кошелёк и день */
 .gtop{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--brass-dim)}
@@ -103,7 +103,7 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
   background-size:12px 1px,1px 12px,12px 1px,1px 12px,12px 1px,1px 12px,12px 1px,1px 12px;
   background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%}
 .pnl-h{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;justify-content:center;margin:0;padding:10px 14px;border-bottom:1px solid var(--brass-faint);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);text-align:center;line-height:1.5}
-.pnl-h svg{color:var(--brass);flex:none}
+.pnl-h .icon{flex:none}
 .pnl-h .sub{letter-spacing:.02em;text-transform:none;color:var(--ash);font-weight:400}
 .pnl-h .sub b{color:var(--brass-bright);font-weight:600;font-variant-numeric:tabular-nums}
 .pnl-b{padding:12px 14px}
@@ -117,8 +117,7 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
 .hero-row{display:flex;gap:12px;align-items:center}
 .portrait{width:64px;height:64px;flex:none;display:block;object-fit:cover;border:1px solid var(--brass-dim);background:var(--inset)}
 .bar-row{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;align-items:center;padding:4px 0}
-.bar-row>svg{justify-self:center}
-.bar-row .icon{color:var(--ash)}
+.bar-row>.icon{justify-self:center}
 .gbar{display:grid;grid-template-columns:minmax(0,1fr) auto;height:22px;border:1px solid var(--brass-dim);background:var(--bark)}
 .gtrack{position:relative;padding:1px 0 1px 1px}
 .gfill{display:block;height:100%}
@@ -169,7 +168,7 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
 .board-l{list-style:none;margin:0;padding:0}
 .board-l li{display:grid;grid-template-columns:18px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--brass-faint)}
 .board-l li:last-of-type{border-bottom:0}
-.board-l .icon{color:var(--ash)}
+.board-l .icon{filter:var(--icon-off)}
 .bn{min-width:0;color:var(--bone);line-height:1.35}
 .bn small{display:block;font-size:12px;line-height:1.45;color:var(--ash)}
 .pips{display:inline-flex;gap:3px}
@@ -177,7 +176,7 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
 .pips i.on{background:var(--brass);border-color:var(--brass)}
 .cnt{font-size:14px;color:var(--brass-bright);white-space:nowrap;font-variant-numeric:tabular-nums}
 .cnt.off{color:var(--ash);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.board-l li.off .bn,.board-l li.off .icon{color:var(--ash)}
+.board-l li.off .bn{color:var(--ash)}
 .board-l li.off .bn small{color:var(--ash)}
 .foot{margin-top:8px;padding-top:8px;border-top:1px solid var(--brass-faint);font-size:12px;line-height:1.45;color:var(--ash)}
 .foot b{color:var(--brass-bright);font-weight:600}
@@ -194,24 +193,23 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
 /* дар за вход */
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
 .days li{display:grid;justify-items:center;align-content:center;gap:2px;min-height:40px;padding:4px 0;border:1px solid var(--brass-dim);font-family:var(--mono);font-size:12px;line-height:1.3;color:var(--ash);font-variant-numeric:tabular-nums}
-.days li .icon{width:12px;height:12px}
-.days li .ico{width:15px;height:15px}
+.days li .icon{width:15px;height:15px;filter:var(--icon-off)}
 .days li.got{border-color:var(--brass);color:var(--brass-bright)}
-.days li.got .icon{color:var(--brass)}
+.days li.got .icon{filter:none}
 .days li.now{border-color:var(--brass);background:var(--inset);color:var(--brass-bright);font-weight:600;box-shadow:inset 0 0 0 1px var(--brass-faint)}
-.days li.now .icon{color:var(--brass-bright)}
-.days li.spin .icon{color:var(--rl)}
+.days li.now .icon{filter:none}
+.days li.spin .icon{filter:none}
 .claim{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
 .claim .note{flex:1 1 140px}
 
 /* нижняя лента — общая навигация */
 .abar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;padding:12px 16px 16px}
-.abtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid var(--brass-dim);background:var(--oak);color:var(--bone);padding:11px 4px 9px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;min-height:24px;text-align:center;text-decoration:none}
-.abtn .icon{color:var(--brass)}
-.abtn small{font-family:var(--mono);font-size:12px;color:var(--ash);letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+.abtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:1px solid var(--brass-dim);background:var(--oak);color:var(--bone);padding:11px 4px 9px;font-size:12px;font-weight:600;cursor:pointer;min-height:24px;text-align:center;text-decoration:none}
+.abtn .icon{filter:var(--icon-idle);transition:filter var(--t-fast) var(--ease)}
+.abtn small{font-family:var(--mono);font-size:12px;color:var(--ash);font-variant-numeric:tabular-nums}
 .abtn:hover{background:var(--inset)}
 .abtn.on{border-color:var(--brass);color:var(--brass-bright);background:var(--inset);box-shadow:inset 0 -3px 0 var(--brass)}
-.abtn.on .icon{color:var(--brass-bright)}
+.abtn.on .icon{filter:none}
 .abtn:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 
 /* УЗОР:CSS-НАЧАЛО */
@@ -232,7 +230,7 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
 .moves{list-style:none;margin:0;padding:0}
 .moves li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--brass-faint)}
 .moves li:last-child{border-bottom:0}
-.moves .icon{color:var(--ash);margin-top:2px}
+.moves .icon{margin-top:2px}
 .moves b{font-weight:400;color:var(--bone);line-height:1.35}
 .mt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 8px;min-width:0}
 .tags{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:auto}
@@ -240,7 +238,7 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
 .tag.sr{border-color:var(--ember);color:var(--ember)}
 .stance-sq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .sq{display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid var(--brass-dim);background:var(--oak);color:var(--bone);padding:10px 4px;text-align:center;cursor:pointer;font:inherit;min-width:0}
-.sq .icon{color:var(--brass);width:22px;height:22px}
+.sq .icon{width:22px;height:22px}
 .sq b{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;line-height:1.45}
 .sq small{display:block;font-size:12px;line-height:1.4;color:var(--ash)}
 .sq small{width:100%;font-variant-numeric:tabular-nums}
@@ -255,7 +253,7 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
 .plan li{display:grid;grid-template-columns:24px 18px minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--brass-faint)}
 .plan li:last-child{border-bottom:0}
 .order{font-size:16px;line-height:1.35;color:var(--brass-bright);text-align:right;font-variant-numeric:tabular-nums}
-.plan .icon{color:var(--brass);margin-top:3px}
+.plan .icon{margin-top:3px}
 .pb{min-width:0}
 .pb b{display:block;font-weight:600;color:var(--bone);line-height:1.35}
 .cond{display:flex;align-items:center;width:100%;min-height:24px;margin-top:1px;padding:2px 0;border:0;background:none;font:italic 400 12px/1.45 var(--serif);color:var(--ash);text-align:start;cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--brass-dim);text-underline-offset:3px}
@@ -263,8 +261,9 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
 .cond:focus-visible{outline:2px solid var(--brass-bright);outline-offset:2px}
 .mv{display:flex;gap:4px;margin-top:1px}
 .mv button{display:grid;place-items:center;width:24px;height:24px;padding:0;border:1px solid var(--brass-dim);background:var(--oak);color:var(--ash);cursor:pointer}
-.mv button .icon{width:14px;height:14px}
+.mv button .icon{width:15px;height:15px;transition:filter var(--t-fast) var(--ease)}
 .mv button:hover:not(:disabled){color:var(--brass-bright);background:var(--inset)}
+.mv button:hover:not(:disabled) .icon{filter:brightness(1.2)}
 .mv button:disabled{opacity:.35;cursor:default}
 .mv button:focus-visible{outline:2px solid var(--brass-bright);outline-offset:2px}
 .plan li.empty{grid-template-columns:24px minmax(0,1fr)}
@@ -421,39 +420,6 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <symbol id="orn" viewBox="0 0 24 10"><path d="M0 5h7M17 5h7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M12 1.6L15.2 5 12 8.4 8.8 5 12 1.6z" fill="currentColor"/></symbol>
-    <symbol id="i-sword" viewBox="0 0 24 24"><path d="M5 19l10.5-10.5M17.5 6.5l2-2M15.5 8.5l-1.5-1.5 3-3 1.5 1.5-3 3zM7 17l-2 4 4-2M9.5 14.5l2 2"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M12 7v9"/></symbol>
-    <symbol id="i-paw" viewBox="0 0 24 24"><ellipse cx="12" cy="15.5" rx="4" ry="3.2"/><circle cx="7.5" cy="10" r="1.6"/><circle cx="12" cy="8.5" r="1.6"/><circle cx="16.5" cy="10" r="1.6"/></symbol>
-    <symbol id="i-march" viewBox="0 0 24 24"><path d="M3 20l5-8 4 5 3-4 6 7"/><path d="M14 9V3h5l-1.5 1.5L19 6h-5"/></symbol>
-    <symbol id="i-arena" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20M8 4H4v4M16 4h4v4M4 16v4h4M20 16v4h-4"/></symbol>
-    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 17l-1-9 5 4 4-7 4 7 5-4-1 9H4z"/><path d="M4 20h16"/></symbol>
-    <symbol id="i-quill" viewBox="0 0 24 24"><path d="M5 19c8-1 13-6 15-16-9 1-15 5-15 12 0 2 .5 3 .5 3M5 19l6-6"/></symbol>
-    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M7 4h11v13a3 3 0 01-3 3H7"/><path d="M7 4a2 2 0 00-2 2v1h4V6a2 2 0 00-2-2zM10 9h5M10 13h5M7 20a3 3 0 01-1-5.8V7"/></symbol>
-    <!-- ИКОНКИ-АРТЫ:НАЧАЛО — объёмные знаки со своей палитрой; исходник icons/icons.mjs, перенос — node icons/sync.mjs -->
-    <linearGradient id="gi-blood-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4907a"/><stop offset=".42" stop-color="#cc4430"/><stop offset="1" stop-color="#88221a"/></linearGradient><radialGradient id="gi-gold-r" cx=".38" cy=".34" r=".78"><stop offset="0" stop-color="#fff0b0"/><stop offset=".42" stop-color="#e6b94a"/><stop offset="1" stop-color="#b27a18"/></radialGradient><radialGradient id="gi-silver-r" cx=".38" cy=".34" r=".78"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#cdd2dc"/><stop offset="1" stop-color="#808898"/></radialGradient><linearGradient id="gi-yahont" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6d8ff"/><stop offset=".42" stop-color="#3b82dc"/><stop offset="1" stop-color="#153f96"/></linearGradient><linearGradient id="gi-yahont-h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a6d8ff"/><stop offset=".42" stop-color="#3b82dc"/><stop offset="1" stop-color="#153f96"/></linearGradient><linearGradient id="gi-yahont-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6d8ff"/><stop offset=".42" stop-color="#3b82dc"/><stop offset="1" stop-color="#153f96"/></linearGradient><symbol id="i-heart" viewBox="0 0 32 32"><clipPath id="i-heart-1"><path d="M16 28C8.2 21.8 4.6 17.2 4.6 12.2C4.6 8.4 7.4 5.8 10.8 5.8C13.2 5.8 15 7.2 16 9.2C17 7.2 18.8 5.8 22.2 5.8C25.6 5.8 27.4 8.4 27.4 12.2C27.4 17.2 23.8 21.8 16 28Z"/></clipPath><g clip-path="url(#i-heart-1)"><path d="M16 28C8.2 21.8 4.6 17.2 4.6 12.2C4.6 8.4 7.4 5.8 10.8 5.8C13.2 5.8 15 7.2 16 9.2C17 7.2 18.8 5.8 22.2 5.8C25.6 5.8 27.4 8.4 27.4 12.2C27.4 17.2 23.8 21.8 16 28Z" fill="url(#gi-blood-v)" stroke="none"/><path d="M16 28C8.2 21.8 4.6 17.2 4.6 12.2C4.6 8.4 7.4 5.8 10.8 5.8C13.2 5.8 15 7.2 16 9.2C17 7.2 18.8 5.8 22.2 5.8C25.6 5.8 27.4 8.4 27.4 12.2C27.4 17.2 23.8 21.8 16 28Z" transform="translate(0.55 0.55)" fill="none" stroke="#ffc9b4" stroke-width="2.1" stroke-opacity="0.8" stroke-linejoin="round"/><path d="M16 28C8.2 21.8 4.6 17.2 4.6 12.2C4.6 8.4 7.4 5.8 10.8 5.8C13.2 5.8 15 7.2 16 9.2C17 7.2 18.8 5.8 22.2 5.8C25.6 5.8 27.4 8.4 27.4 12.2C27.4 17.2 23.8 21.8 16 28Z" transform="translate(-0.55 -0.55)" fill="none" stroke="#420e08" stroke-width="2.4" stroke-opacity="0.5" stroke-linejoin="round"/></g><path d="M16 28C8.2 21.8 4.6 17.2 4.6 12.2C4.6 8.4 7.4 5.8 10.8 5.8C13.2 5.8 15 7.2 16 9.2C17 7.2 18.8 5.8 22.2 5.8C25.6 5.8 27.4 8.4 27.4 12.2C27.4 17.2 23.8 21.8 16 28Z" fill="none" stroke="#180704" stroke-width="1.1" stroke-linejoin="round"/><path d="M8.48 11.97A2.8 1.5 -34 1 0 13.12 8.83A2.8 1.5 -34 1 0 8.48 11.97Z" fill="#fff" stroke="none" opacity="0.55"/><path d="M7.6 13.2A1 0.7 0 1 0 9.6 13.2A1 0.7 0 1 0 7.6 13.2Z" fill="#fff" stroke="none" opacity="0.4"/></symbol><symbol id="i-gold" viewBox="0 0 32 32"><clipPath id="i-gold-1"><path d="M5.2 16A10.8 10.8 0 1 0 26.8 16A10.8 10.8 0 1 0 5.2 16Z"/></clipPath><g clip-path="url(#i-gold-1)"><path d="M5.2 16A10.8 10.8 0 1 0 26.8 16A10.8 10.8 0 1 0 5.2 16Z" fill="url(#gi-gold-r)" stroke="none"/><path d="M5.2 16A10.8 10.8 0 1 0 26.8 16A10.8 10.8 0 1 0 5.2 16Z" transform="translate(0.55 0.55)" fill="none" stroke="#fffbe0" stroke-width="2.1" stroke-opacity="0.8" stroke-linejoin="round"/><path d="M5.2 16A10.8 10.8 0 1 0 26.8 16A10.8 10.8 0 1 0 5.2 16Z" transform="translate(-0.55 -0.55)" fill="none" stroke="#6e4808" stroke-width="2.4" stroke-opacity="0.5" stroke-linejoin="round"/></g><path d="M5.2 16A10.8 10.8 0 1 0 26.8 16A10.8 10.8 0 1 0 5.2 16Z" fill="none" stroke="#221404" stroke-width="1.1" stroke-linejoin="round"/><path d="M8.4 16A7.6 7.6 0 1 0 23.6 16A7.6 7.6 0 1 0 8.4 16Z" transform="translate(0.5 0.5)" fill="none" stroke="#fffbe0" stroke-width="1.2" stroke-opacity="0.6" stroke-linecap="round"/><path d="M8.4 16A7.6 7.6 0 1 0 23.6 16A7.6 7.6 0 1 0 8.4 16Z" fill="none" stroke="#221404" stroke-width="1.2" stroke-opacity="0.6" stroke-linecap="round"/><clipPath id="i-gold-2"><path d="M16 10.6L20.6 16L16 21.4L11.4 16Z"/></clipPath><g clip-path="url(#i-gold-2)"><path d="M16 10.6L20.6 16L16 21.4L11.4 16Z" fill="url(#gi-gold-r)" stroke="none"/><path d="M16 10.6L20.6 16L16 21.4L11.4 16Z" transform="translate(0.44 0.44)" fill="none" stroke="#fffbe0" stroke-width="1.68" stroke-opacity="0.8" stroke-linejoin="round"/><path d="M16 10.6L20.6 16L16 21.4L11.4 16Z" transform="translate(-0.44 -0.44)" fill="none" stroke="#6e4808" stroke-width="1.92" stroke-opacity="0.5" stroke-linejoin="round"/></g><path d="M9.21 12.27A2.6 1.2 -40 1 0 13.19 8.93A2.6 1.2 -40 1 0 9.21 12.27Z" fill="#fff" stroke="none" opacity="0.5"/></symbol><symbol id="i-silver" viewBox="0 0 32 32"><clipPath id="i-silver-1"><path d="M5.2 16A10.8 10.8 0 1 0 26.8 16A10.8 10.8 0 1 0 5.2 16Z"/></clipPath><g clip-path="url(#i-silver-1)"><path d="M5.2 16A10.8 10.8 0 1 0 26.8 16A10.8 10.8 0 1 0 5.2 16Z" fill="url(#gi-silver-r)" stroke="none"/><path d="M5.2 16A10.8 10.8 0 1 0 26.8 16A10.8 10.8 0 1 0 5.2 16Z" transform="translate(0.55 0.55)" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-opacity="0.8" stroke-linejoin="round"/><path d="M5.2 16A10.8 10.8 0 1 0 26.8 16A10.8 10.8 0 1 0 5.2 16Z" transform="translate(-0.55 -0.55)" fill="none" stroke="#3c414e" stroke-width="2.4" stroke-opacity="0.5" stroke-linejoin="round"/></g><path d="M5.2 16A10.8 10.8 0 1 0 26.8 16A10.8 10.8 0 1 0 5.2 16Z" fill="none" stroke="#12141a" stroke-width="1.1" stroke-linejoin="round"/><path d="M8.4 16A7.6 7.6 0 1 0 23.6 16A7.6 7.6 0 1 0 8.4 16Z" transform="translate(0.5 0.5)" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-opacity="0.6" stroke-linecap="round"/><path d="M8.4 16A7.6 7.6 0 1 0 23.6 16A7.6 7.6 0 1 0 8.4 16Z" fill="none" stroke="#12141a" stroke-width="1.2" stroke-opacity="0.6" stroke-linecap="round"/><clipPath id="i-silver-2"><path d="M16 10.6L20.6 16L16 21.4L11.4 16Z"/></clipPath><g clip-path="url(#i-silver-2)"><path d="M16 10.6L20.6 16L16 21.4L11.4 16Z" fill="url(#gi-silver-r)" stroke="none"/><path d="M16 10.6L20.6 16L16 21.4L11.4 16Z" transform="translate(0.44 0.44)" fill="none" stroke="#ffffff" stroke-width="1.68" stroke-opacity="0.8" stroke-linejoin="round"/><path d="M16 10.6L20.6 16L16 21.4L11.4 16Z" transform="translate(-0.44 -0.44)" fill="none" stroke="#3c414e" stroke-width="1.92" stroke-opacity="0.5" stroke-linejoin="round"/></g><path d="M9.21 12.27A2.6 1.2 -40 1 0 13.19 8.93A2.6 1.2 -40 1 0 9.21 12.27Z" fill="#fff" stroke="none" opacity="0.5"/></symbol><symbol id="i-gem" viewBox="0 0 32 32"><clipPath id="i-gem-1"><path d="M23 5.6L29 13L20.6 13Z"/></clipPath><g clip-path="url(#i-gem-1)"><path d="M23 5.6L29 13L20.6 13Z" fill="url(#gi-yahont)" stroke="none"/><path d="M23 5.6L29 13L20.6 13Z" transform="translate(-0.55 -0.55)" fill="none" stroke="#0b2258" stroke-width="2.4" stroke-opacity="1" stroke-linejoin="round"/></g><path d="M23 5.6L29 13L20.6 13Z" fill="none" stroke="#08122a" stroke-width="1.1" stroke-linejoin="round"/><path d="M23 5.6L29 13L20.6 13Z" fill="#0b2258" fill-opacity="0.36" stroke="none"/><clipPath id="i-gem-2"><path d="M20.6 13L29 13L16 28.4Z"/></clipPath><g clip-path="url(#i-gem-2)"><path d="M20.6 13L29 13L16 28.4Z" fill="url(#gi-yahont-h)" stroke="none"/><path d="M20.6 13L29 13L16 28.4Z" transform="translate(-0.55 -0.55)" fill="none" stroke="#0b2258" stroke-width="2.4" stroke-opacity="1" stroke-linejoin="round"/></g><path d="M20.6 13L29 13L16 28.4Z" fill="none" stroke="#08122a" stroke-width="1.1" stroke-linejoin="round"/><path d="M20.6 13L29 13L16 28.4Z" fill="#0b2258" fill-opacity="0.34" stroke="none"/><clipPath id="i-gem-3"><path d="M9 5.6L23 5.6L20.6 13L11.4 13Z"/></clipPath><g clip-path="url(#i-gem-3)"><path d="M9 5.6L23 5.6L20.6 13L11.4 13Z" fill="url(#gi-yahont-v)" stroke="none"/><path d="M9 5.6L23 5.6L20.6 13L11.4 13Z" transform="translate(0.55 0.55)" fill="none" stroke="#eaf8ff" stroke-width="2.1" stroke-opacity="0.8" stroke-linejoin="round"/><path d="M9 5.6L23 5.6L20.6 13L11.4 13Z" transform="translate(-0.55 -0.55)" fill="none" stroke="#0b2258" stroke-width="2.4" stroke-opacity="0.5" stroke-linejoin="round"/></g><path d="M9 5.6L23 5.6L20.6 13L11.4 13Z" fill="none" stroke="#08122a" stroke-width="1.1" stroke-linejoin="round"/><path d="M9 5.6L23 5.6L20.6 13L11.4 13Z" fill="#eaf8ff" fill-opacity="0.26" stroke="none"/><path d="M9.9 7Q9.9 6.5 10.4 6.5L21.6 6.5Q22.1 6.5 22.1 7L22.1 7.1Q22.1 7.6 21.6 7.6L10.4 7.6Q9.9 7.6 9.9 7.1Z" fill="#fff" stroke="none" opacity="0.55"/><clipPath id="i-gem-4"><path d="M3 13L9 5.6L11.4 13Z"/></clipPath><g clip-path="url(#i-gem-4)"><path d="M3 13L9 5.6L11.4 13Z" fill="url(#gi-yahont-h)" stroke="none"/><path d="M3 13L9 5.6L11.4 13Z" transform="translate(0.55 0.55)" fill="none" stroke="#eaf8ff" stroke-width="2.1" stroke-opacity="0.8" stroke-linejoin="round"/><path d="M3 13L9 5.6L11.4 13Z" transform="translate(-0.55 -0.55)" fill="none" stroke="#0b2258" stroke-width="2.4" stroke-opacity="0.5" stroke-linejoin="round"/></g><path d="M3 13L9 5.6L11.4 13Z" fill="none" stroke="#08122a" stroke-width="1.1" stroke-linejoin="round"/><clipPath id="i-gem-5"><path d="M3 13L11.4 13L16 28.4Z"/></clipPath><g clip-path="url(#i-gem-5)"><path d="M3 13L11.4 13L16 28.4Z" fill="url(#gi-yahont-h)" stroke="none"/><path d="M3 13L11.4 13L16 28.4Z" transform="translate(0.55 0.55)" fill="none" stroke="#eaf8ff" stroke-width="2.1" stroke-opacity="0.8" stroke-linejoin="round"/><path d="M3 13L11.4 13L16 28.4Z" transform="translate(-0.55 -0.55)" fill="none" stroke="#0b2258" stroke-width="2.4" stroke-opacity="0.5" stroke-linejoin="round"/></g><path d="M3 13L11.4 13L16 28.4Z" fill="none" stroke="#08122a" stroke-width="1.1" stroke-linejoin="round"/><clipPath id="i-gem-6"><path d="M11.4 13L20.6 13L16 28.4Z"/></clipPath><g clip-path="url(#i-gem-6)"><path d="M11.4 13L20.6 13L16 28.4Z" fill="url(#gi-yahont)" stroke="none"/><path d="M11.4 13L20.6 13L16 28.4Z" transform="translate(0.55 0.55)" fill="none" stroke="#eaf8ff" stroke-width="2.1" stroke-opacity="0.8" stroke-linejoin="round"/><path d="M11.4 13L20.6 13L16 28.4Z" transform="translate(-0.55 -0.55)" fill="none" stroke="#0b2258" stroke-width="2.4" stroke-opacity="0.5" stroke-linejoin="round"/></g><path d="M11.4 13L20.6 13L16 28.4Z" fill="none" stroke="#08122a" stroke-width="1.1" stroke-linejoin="round"/><path d="M8.56 6.14Q9 5.6 9.7 5.6L22.3 5.6Q23 5.6 23.44 6.14L28.56 12.46Q29 13 28.55 13.53L16.45 27.87Q16 28.4 15.55 27.87L3.45 13.53Q3 13 3.44 12.46Z" fill="none" stroke="#08122a" stroke-width="1.11" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.56 6.14Q9 5.6 9.7 5.6L22.3 5.6Q23 5.6 23.44 6.14L28.56 12.46Q29 13 28.55 13.53L16.45 27.87Q16 28.4 15.55 27.87L3.45 13.53Q3 13 3.44 12.46Z" fill="none" stroke="url(#gi-yahont)" stroke-width="0.01" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.84 9.25A2.6 1 -10 1 0 14.96 8.35A2.6 1 -10 1 0 9.84 9.25Z" fill="#fff" stroke="none" opacity="0.5"/><path d="M5.79 15.71A2.2 0.6 50 1 0 8.61 19.09A2.2 0.6 50 1 0 5.79 15.71Z" fill="#fff" stroke="none" opacity="0.4"/><path d="M7.9 3.5Q7.9 6.3 10.6 6.3Q7.9 6.3 7.9 9.1Q7.9 6.3 5.2 6.3Q7.9 6.3 7.9 3.5Z" fill="#fff" stroke="none" opacity="0.95"/></symbol>
-    <!-- ИКОНКИ-АРТЫ:КОНЕЦ -->
-    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-3.5 0-6-2.3-6-5.5C6 12 9 10 10 6c0 0 1 2 2.5 3C12 6.5 12.5 4 15 3c-.5 3 3 5.5 3 8.5 0 6-2.5 9.5-6 9.5z"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13h5l-1 8 8-10h-5l1-8z"/></symbol>
-    <symbol id="i-thread" viewBox="0 0 24 24"><path d="M8 4h8M8 20h8M10 4c0 5-1 8-1 11 0 2.5 1.5 4 3 5M14 4c0 5 1 8 1 11 0 2.5-1.5 4-3 5"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14A8.5 8.5 0 019.5 3.5 8.5 8.5 0 1020 14z"/></symbol>
-    <symbol id="i-herbs" viewBox="0 0 24 24"><path d="M12 21v-8M12 13c0-4-2.5-6-6-6 0 4 2.5 6 6 6zM12 13c0-4 2.5-6 6-6 0 4-2.5 6-6 6z"/></symbol>
-    <symbol id="i-house" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/><path d="M10 20v-6h4v6"/></symbol>
-    <symbol id="i-market" viewBox="0 0 24 24"><path d="M4 8l1.5-4h13L20 8M4 8c0 1.6 1.3 2.8 2.7 2.8S9.3 9.6 9.3 8c0 1.6 1.3 2.8 2.7 2.8s2.7-1.2 2.7-2.8c0 1.6 1.3 2.8 2.7 2.8S20 9.6 20 8"/><path d="M5 11v9h14v-9M10 20v-6h4v6"/></symbol>
-    <symbol id="i-anvil" viewBox="0 0 24 24"><path d="M4 8h9c4 0 6 2 7 4H4V8zM8 12v4M6 16h8v3H6z"/></symbol>
-    <symbol id="i-idol" viewBox="0 0 24 24"><path d="M8 21l1-11h6l1 11M9 10V6a3 3 0 016 0v4"/><path d="M12 3v2M6 6l2 2M18 6l-2 2"/></symbol>
-    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.5 2.8-5.5 5.5-5.5s4.9 2 5.5 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.7c2.3.3 3.7 2 4.2 4.8"/></symbol>
-    <symbol id="i-potion" viewBox="0 0 24 24"><path d="M10 3h4M11 3v4l4.5 7A5 5 0 0111 21h-2a5 5 0 01-2.5-7L8 7V3"/><path d="M8.3 14h7.4"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
-    <symbol id="i-speed" viewBox="0 0 24 24"><path d="M5 5l7 7-7 7M12 5l7 7-7 7"/></symbol>
-    <symbol id="i-staff" viewBox="0 0 24 24"><path d="M12 21V8M12 5.5a2.5 2.5 0 100-.01M8 6l1.5 1.5M16 6l-1.5 1.5"/></symbol>
-    <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"/><path d="M9 8l3-4 3 4"/></symbol>
-    <symbol id="i-coat" viewBox="0 0 24 24"><path d="M8 3l4 2 4-2 5 4-2 4-2-1v11H7V10l-2 1-2-4 5-4z"/></symbol>
-    <symbol id="i-den" viewBox="0 0 24 24"><path d="M3 20v-6a9 9 0 0118 0v6"/><path d="M9 20v-3.5a3 3 0 016 0V20M2 20h20"/></symbol>
-    <symbol id="i-spin" viewBox="0 0 24 24"><path d="M19.5 9A8 8 0 105 17.5"/><path d="M19.5 4v5h-5"/></symbol>
-    <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 
     <!-- УЗОР:НАЧАЛО — шапка «Причелина»: солнца-розетки с ромбиками-серьгами, на коре. -->
     <pattern id="o-sun" width="48" height="24" patternUnits="userSpaceOnUse">
@@ -507,7 +473,7 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
             <span class="gtop-side"><span class="nw"><b>Ратибор</b> · Витязь · 12-й</span><span class="xp-line nw">опыт <b>2 140 / 3 020</b><span class="xp-bar" aria-hidden="true"><span class="xp-fill" style="width:71%"></span></span></span></span>
             <span class="gs-title"><svg width="24" height="10" aria-hidden="true"><use href="#orn"/></svg>Двор<svg width="24" height="10" aria-hidden="true"><use href="#orn"/></svg></span>
             <span class="gtop-side right">
-              <span class="wallet"><span><svg class="ico" aria-hidden="true"><use href="#i-gold"/></svg>12 злат</span><span><svg class="ico" aria-hidden="true"><use href="#i-silver"/></svg>40 сер</span><span><svg class="ico" aria-hidden="true"><use href="#i-gem"/></svg>36 яхонтов</span></span>
+              <span class="wallet"><span><img class="icon icon-lg" src="icons/gold.png" alt="">12 злат</span><span><img class="icon icon-lg" src="icons/silver.png" alt="">40 сер</span><span><img class="icon icon-lg" src="icons/gem.png" alt="">36 яхонтов</span></span>
               <span>день 9-й · среда · до сброса <b>7 ч 12 м</b></span>
             </span>
           </div>
@@ -546,11 +512,11 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
             <h3 class="pnl-h">Дневная доска</h3>
             <div class="pnl-b">
             <ul class="board-l">
-            <li><svg class="icon icon-lg" aria-hidden="true"><use href="#i-paw"/></svg><span class="bn">Охота<small>Дорога на Карачарово</small></span><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="cnt">2 / 3</span></li>
-            <li><svg class="icon icon-lg" aria-hidden="true"><use href="#i-march"/></svg><span class="bn">Поход<small>Болото за Окой</small></span><span class="pips" aria-hidden="true"><i></i></span><span class="cnt">0 / 1</span></li>
-            <li><svg class="icon icon-lg" aria-hidden="true"><use href="#i-arena"/></svg><span class="bn">Арена<small>пять атак</small></span><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="cnt">3 / 5</span></li>
-            <li><svg class="icon icon-lg" aria-hidden="true"><use href="#i-den"/></svg><span class="bn">Логово Атамана<small>раз в неделю</small></span><span class="pips" aria-hidden="true"><i></i></span><span class="cnt">0 / 1</span></li>
-            <li class="off"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-crown"/></svg><span class="bn">Мировой босс<small>Морской царь</small></span><span class="cnt off">пт–вс</span></li>
+            <li><img class="icon icon-lg" src="icons/paw.png" alt=""><span class="bn">Охота<small>Дорога на Карачарово</small></span><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><span class="cnt">2 / 3</span></li>
+            <li><img class="icon icon-lg" src="icons/march.png" alt=""><span class="bn">Поход<small>Болото за Окой</small></span><span class="pips" aria-hidden="true"><i></i></span><span class="cnt">0 / 1</span></li>
+            <li><img class="icon icon-lg" src="icons/arena.png" alt=""><span class="bn">Арена<small>пять атак</small></span><span class="pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span><span class="cnt">3 / 5</span></li>
+            <li><img class="icon icon-lg" src="icons/den.png" alt=""><span class="bn">Логово Атамана<small>раз в неделю</small></span><span class="pips" aria-hidden="true"><i></i></span><span class="cnt">0 / 1</span></li>
+            <li class="off"><img class="icon icon-lg" src="icons/crown.png" alt=""><span class="bn">Мировой босс<small>Морской царь</small></span><span class="cnt off">пт–вс</span></li>
             </ul>
             <p class="foot">Пятница — объявление босса · суббота — уличный вечер дружин</p>
             </div>
@@ -571,7 +537,7 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
 
             <div class="rail">
             <section class="pnl a-fighter">
-              <h3 class="pnl-h"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Боец</h3>
+              <h3 class="pnl-h"><img class="icon" src="icons/shield.png" alt="">Боец</h3>
               <div class="pnl-b">
                 <div class="hero-row">
                   <img class="portrait" src="portraits/class_vityaz_m_portrait_512x512.png" width="64" height="64" alt="Витязь — портрет класса">
@@ -581,8 +547,8 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
                   </div>
                 </div>
                 <div class="gap">
-                  <div class="bar-row"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="vh">Здоровье</span><span class="gbar"><span class="gtrack" aria-hidden="true"><span class="gfill hp" style="width:100%"></span></span><span class="gnum">1019/1019</span></span></div>
-                  <div class="bar-row"><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg><span class="vh">Ярость</span><span class="gbar"><span class="gtrack" aria-hidden="true"><span class="gfill rg" style="width:20%"></span></span><span class="gnum">20/100</span></span></div>
+                  <div class="bar-row"><img class="icon icon-lg" src="icons/heart.png" alt=""><span class="vh">Здоровье</span><span class="gbar"><span class="gtrack" aria-hidden="true"><span class="gfill hp" style="width:100%"></span></span><span class="gnum">1019/1019</span></span></div>
+                  <div class="bar-row"><img class="icon icon-lg" src="icons/flame.png" alt=""><span class="vh">Ярость</span><span class="gbar"><span class="gtrack" aria-hidden="true"><span class="gfill rg" style="width:20%"></span></span><span class="gnum">20/100</span></span></div>
                 </div>
                 <div class="gap-s">
                   <div class="drow"><i>До 13-го уровня</i><span class="lead"></span><b class="plain">1,4 круга</b></div>
@@ -624,13 +590,13 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
               <h3 class="pnl-h">Дар за вход</h3>
               <div class="pnl-b">
                 <ol class="days">
-                  <li class="got"><b>1</b><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></li>
-                  <li class="got"><b>2</b><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></li>
-                  <li class="got"><b>3</b><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></li>
-                  <li class="now" id="gift-today"><b>4</b><svg class="icon" aria-hidden="true"><use href="#i-potion"/></svg></li>
-                  <li><b>5</b><svg class="icon" aria-hidden="true"><use href="#i-herbs"/></svg></li>
-                  <li><b>6</b><svg class="ico" aria-hidden="true"><use href="#i-silver"/></svg></li>
-                  <li class="spin"><b>7</b><svg class="icon" aria-hidden="true"><use href="#i-spin"/></svg></li>
+                  <li class="got"><b>1</b><img class="icon" src="icons/check.png" alt=""></li>
+                  <li class="got"><b>2</b><img class="icon" src="icons/check.png" alt=""></li>
+                  <li class="got"><b>3</b><img class="icon" src="icons/check.png" alt=""></li>
+                  <li class="now" id="gift-today"><b>4</b><img class="icon" src="icons/potion.png" alt=""></li>
+                  <li><b>5</b><img class="icon" src="icons/herbs.png" alt=""></li>
+                  <li><b>6</b><img class="icon icon-lg" src="icons/silver.png" alt=""></li>
+                  <li class="spin"><b>7</b><img class="icon" src="icons/spin.png" alt=""></li>
                 </ol>
                 <div class="claim">
                   <p class="note" id="gift-note">4-й день — сегодня: 2 зелья. 7-й — бесплатная крутка.</p>
@@ -642,13 +608,13 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
           </div>
 
           <nav class="abar" aria-label="Разделы игры">
-            <a class="abtn on" href="#screen-1" aria-current="page"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-house"/></svg>Двор</a>
-            <button type="button" class="abtn" data-todo="Экран «Охота» в этот концепт не входит: здесь Двор, Наставления и Разбор."><svg class="icon icon-lg" aria-hidden="true"><use href="#i-paw"/></svg>Охота<small>2/3</small></button>
-            <button type="button" class="abtn" data-todo="Экран «Поход» в этот концепт не входит: здесь Двор, Наставления и Разбор."><svg class="icon icon-lg" aria-hidden="true"><use href="#i-march"/></svg>Поход<small>0/1</small></button>
-            <a class="abtn" href="#screen-2"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-arena"/></svg>Арена<small>3/5</small></a>
-            <button type="button" class="abtn" data-todo="Экран «Витрина» в этот концепт не входит: здесь Двор, Наставления и Разбор."><svg class="icon icon-lg" aria-hidden="true"><use href="#i-market"/></svg>Витрина</button>
-            <button type="button" class="abtn" data-todo="Экран «Дружина» в этот концепт не входит: здесь Двор, Наставления и Разбор."><svg class="icon icon-lg" aria-hidden="true"><use href="#i-people"/></svg>Дружина</button>
-            <button type="button" class="abtn" data-todo="Экран «Капище» в этот концепт не входит: здесь Двор, Наставления и Разбор."><svg class="icon icon-lg" aria-hidden="true"><use href="#i-idol"/></svg>Капище</button>
+            <a class="abtn on" href="#screen-1" aria-current="page"><img class="icon icon-lg" src="icons/house.png" alt="">Двор</a>
+            <button type="button" class="abtn" data-todo="Экран «Охота» в этот концепт не входит: здесь Двор, Наставления и Разбор."><img class="icon icon-lg" src="icons/paw.png" alt="">Охота<small>2/3</small></button>
+            <button type="button" class="abtn" data-todo="Экран «Поход» в этот концепт не входит: здесь Двор, Наставления и Разбор."><img class="icon icon-lg" src="icons/march.png" alt="">Поход<small>0/1</small></button>
+            <a class="abtn" href="#screen-2"><img class="icon icon-lg" src="icons/arena.png" alt="">Арена<small>3/5</small></a>
+            <button type="button" class="abtn" data-todo="Экран «Витрина» в этот концепт не входит: здесь Двор, Наставления и Разбор."><img class="icon icon-lg" src="icons/market.png" alt="">Витрина</button>
+            <button type="button" class="abtn" data-todo="Экран «Дружина» в этот концепт не входит: здесь Двор, Наставления и Разбор."><img class="icon icon-lg" src="icons/people.png" alt="">Дружина</button>
+            <button type="button" class="abtn" data-todo="Экран «Капище» в этот концепт не входит: здесь Двор, Наставления и Разбор."><img class="icon icon-lg" src="icons/idol.png" alt="">Капище</button>
           </nav>
         </div>
       </div>
@@ -676,7 +642,7 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
             <span class="gtop-side"><span class="nw"><b>Ратибор</b> · Витязь · 12-й</span><span class="xp-line nw">опыт <b>2 140 / 3 020</b><span class="xp-bar" aria-hidden="true"><span class="xp-fill" style="width:71%"></span></span></span></span>
             <span class="gs-title"><svg width="24" height="10" aria-hidden="true"><use href="#orn"/></svg>Наставления<svg width="24" height="10" aria-hidden="true"><use href="#orn"/></svg></span>
             <span class="gtop-side right">
-              <span class="wallet"><span><svg class="ico" aria-hidden="true"><use href="#i-gold"/></svg>12 злат</span><span><svg class="ico" aria-hidden="true"><use href="#i-silver"/></svg>40 сер</span><span><svg class="ico" aria-hidden="true"><use href="#i-gem"/></svg>36 яхонтов</span></span>
+              <span class="wallet"><span><img class="icon icon-lg" src="icons/gold.png" alt="">12 злат</span><span><img class="icon icon-lg" src="icons/silver.png" alt="">40 сер</span><span><img class="icon icon-lg" src="icons/gem.png" alt="">36 яхонтов</span></span>
               <span>день 9-й · среда · до сброса <b>7 ч 12 м</b></span>
             </span>
           </div>
@@ -694,7 +660,7 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
                   </div>
                 </div>
                 <div class="gap">
-                  <div class="bar-row"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="vh">Здоровье</span><span class="gbar"><span class="gtrack" aria-hidden="true"><span class="gfill hp" style="width:100%"></span></span><span class="gnum">705/705</span></span></div>
+                  <div class="bar-row"><img class="icon icon-lg" src="icons/heart.png" alt=""><span class="vh">Здоровье</span><span class="gbar"><span class="gtrack" aria-hidden="true"><span class="gfill hp" style="width:100%"></span></span><span class="gnum">705/705</span></span></div>
                 </div>
                 <div class="gap-s">
                   <div class="drow"><i>Сила</i><span class="lead"></span><b class="plain">12</b></div>
@@ -712,10 +678,10 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
               <h3 class="pnl-h">Его приёмы<span class="sub">· условия скрыты</span></h3>
               <div class="pnl-b">
                 <ul class="moves">
-                  <li><svg class="icon icon-lg" aria-hidden="true"><use href="#i-bolt"/></svg><span class="mt"><b>Громовой удар</b><span class="tags"><span class="tag sr">срыв</span><span class="tag">скрыто</span></span></span></li>
-                  <li><svg class="icon icon-lg" aria-hidden="true"><use href="#i-eye"/></svg><span class="mt"><b>Сглаз</b><span class="tags"><span class="tag">скрыто</span></span></span></li>
-                  <li><svg class="icon icon-lg" aria-hidden="true"><use href="#i-thread"/></svg><span class="mt"><b>Вытянуть силу</b><span class="tags"><span class="tag">скрыто</span></span></span></li>
-                  <li><svg class="icon icon-lg" aria-hidden="true"><use href="#i-moon"/></svg><span class="mt"><b>Морок</b><span class="tags"><span class="tag">скрыто</span></span></span></li>
+                  <li><img class="icon icon-lg" src="icons/bolt.png" alt=""><span class="mt"><b>Громовой удар</b><span class="tags"><span class="tag sr">срыв</span><span class="tag">скрыто</span></span></span></li>
+                  <li><img class="icon icon-lg" src="icons/eye.png" alt=""><span class="mt"><b>Сглаз</b><span class="tags"><span class="tag">скрыто</span></span></span></li>
+                  <li><img class="icon icon-lg" src="icons/thread.png" alt=""><span class="mt"><b>Вытянуть силу</b><span class="tags"><span class="tag">скрыто</span></span></span></li>
+                  <li><img class="icon icon-lg" src="icons/moon.png" alt=""><span class="mt"><b>Морок</b><span class="tags"><span class="tag">скрыто</span></span></span></li>
                 </ul>
                 <p class="note gap-s">«Срыв» — приём, которым он ломает твой замах. На каких условиях срабатывает остальное — не видно.</p>
               </div>
@@ -725,9 +691,9 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
               <h3 class="pnl-h">Стойка<span class="sub">· одна на бой</span></h3>
               <div class="pnl-b">
                 <div class="stance-sq" role="group" aria-label="Стойка" data-single>
-                  <button type="button" class="sq on" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-sword"/></svg><b>Напор</b><small><span>урон ×1,15</span><span>получаемый ×1,10</span></small><small class="pick">выбрана</small></button>
-                  <button type="button" class="sq" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><b>Глухая оборона</b><small><span>урон ×0,92</span><span>получаемый ×0,88</span></small><small class="pick">выбрана</small></button>
-                  <button type="button" class="sq" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-quill"/></svg><b>Хитрый бой</b><small><span>урон ×1,01</span><span>реакция вдвое быстрее</span></small><small class="pick">выбрана</small></button>
+                  <button type="button" class="sq on" aria-pressed="true"><img class="icon" src="icons/sword.png" alt=""><b>Напор</b><small><span>урон ×1,15</span><span>получаемый ×1,10</span></small><small class="pick">выбрана</small></button>
+                  <button type="button" class="sq" aria-pressed="false"><img class="icon" src="icons/shield.png" alt=""><b>Глухая оборона</b><small><span>урон ×0,92</span><span>получаемый ×0,88</span></small><small class="pick">выбрана</small></button>
+                  <button type="button" class="sq" aria-pressed="false"><img class="icon" src="icons/quill.png" alt=""><b>Хитрый бой</b><small><span>урон ×1,01</span><span>реакция вдвое быстрее</span></small><small class="pick">выбрана</small></button>
                 </div>
                 <p class="note gap-s">Сменить можно до боя. Хитрый бой держит замах и короче стоит оглушённым.</p>
               </div>
@@ -739,33 +705,33 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
                 <ol class="plan">
                   <li>
                     <span class="order" aria-hidden="true">1.</span>
-                    <svg class="icon" aria-hidden="true"><use href="#i-sword"/></svg>
+                    <img class="icon" src="icons/sword.png" alt="">
                     <div class="pb"><b>Треснуть</b><button type="button" class="cond" data-todo="Выбор условия — отдельный экран, в этот концепт он не входит.">когда враг замахнулся на сильный приём</button></div>
-                    <div class="mv"><button type="button" class="up" aria-label="Треснуть — выше" disabled><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button><button type="button" class="down" aria-label="Треснуть — ниже"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button></div>
+                    <div class="mv"><button type="button" class="up" aria-label="Треснуть — выше" disabled><img class="icon" src="icons/up.png" alt=""></button><button type="button" class="down" aria-label="Треснуть — ниже"><img class="icon" src="icons/down.png" alt=""></button></div>
                   </li>
                   <li>
                     <span class="order" aria-hidden="true">2.</span>
-                    <svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>
+                    <img class="icon" src="icons/shield.png" alt="">
                     <div class="pb"><b>Стеною встать</b><button type="button" class="cond" data-todo="Выбор условия — отдельный экран, в этот концепт он не входит.">когда враг замахнулся на «Громовой удар»</button></div>
-                    <div class="mv"><button type="button" class="up" aria-label="Стеною встать — выше"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button><button type="button" class="down" aria-label="Стеною встать — ниже"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button></div>
+                    <div class="mv"><button type="button" class="up" aria-label="Стеною встать — выше"><img class="icon" src="icons/up.png" alt=""></button><button type="button" class="down" aria-label="Стеною встать — ниже"><img class="icon" src="icons/down.png" alt=""></button></div>
                   </li>
                   <li>
                     <span class="order" aria-hidden="true">3.</span>
-                    <svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg>
+                    <img class="icon" src="icons/fire.png" alt="">
                     <div class="pb"><b>Натиск</b><button type="button" class="cond" data-todo="Выбор условия — отдельный экран, в этот концепт он не входит.">когда враг оглушён или уязвим</button></div>
-                    <div class="mv"><button type="button" class="up" aria-label="Натиск — выше"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button><button type="button" class="down" aria-label="Натиск — ниже"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button></div>
+                    <div class="mv"><button type="button" class="up" aria-label="Натиск — выше"><img class="icon" src="icons/up.png" alt=""></button><button type="button" class="down" aria-label="Натиск — ниже"><img class="icon" src="icons/down.png" alt=""></button></div>
                   </li>
                   <li>
                     <span class="order" aria-hidden="true">4.</span>
-                    <svg class="icon" aria-hidden="true"><use href="#i-herbs"/></svg>
+                    <img class="icon" src="icons/herbs.png" alt="">
                     <div class="pb"><b>Второе дыхание</b><button type="button" class="cond" data-todo="Выбор условия — отдельный экран, в этот концепт он не входит.">когда моё здоровье ниже 50%</button></div>
-                    <div class="mv"><button type="button" class="up" aria-label="Второе дыхание — выше"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button><button type="button" class="down" aria-label="Второе дыхание — ниже"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button></div>
+                    <div class="mv"><button type="button" class="up" aria-label="Второе дыхание — выше"><img class="icon" src="icons/up.png" alt=""></button><button type="button" class="down" aria-label="Второе дыхание — ниже"><img class="icon" src="icons/down.png" alt=""></button></div>
                   </li>
                   <li>
                     <span class="order" aria-hidden="true">5.</span>
-                    <svg class="icon" aria-hidden="true"><use href="#i-thread"/></svg>
+                    <img class="icon" src="icons/thread.png" alt="">
                     <div class="pb"><b>Заговорить кровь</b><button type="button" class="cond" data-todo="Выбор условия — отдельный экран, в этот концепт он не входит.">когда моё здоровье ниже 25%</button></div>
-                    <div class="mv"><button type="button" class="up" aria-label="Заговорить кровь — выше"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></button><button type="button" class="down" aria-label="Заговорить кровь — ниже"><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></button></div>
+                    <div class="mv"><button type="button" class="up" aria-label="Заговорить кровь — выше"><img class="icon" src="icons/up.png" alt=""></button><button type="button" class="down" aria-label="Заговорить кровь — ниже"><img class="icon" src="icons/down.png" alt=""></button></div>
                   </li>
                   <li class="empty">
                     <span class="order" aria-hidden="true">6.</span>
@@ -796,13 +762,13 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
           </div>
 
           <nav class="abar" aria-label="Разделы игры">
-            <a class="abtn" href="#screen-1"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-house"/></svg>Двор</a>
-            <button type="button" class="abtn" data-todo="Экран «Охота» в этот концепт не входит: здесь Двор, Наставления и Разбор."><svg class="icon icon-lg" aria-hidden="true"><use href="#i-paw"/></svg>Охота<small>2/3</small></button>
-            <button type="button" class="abtn" data-todo="Экран «Поход» в этот концепт не входит: здесь Двор, Наставления и Разбор."><svg class="icon icon-lg" aria-hidden="true"><use href="#i-march"/></svg>Поход<small>0/1</small></button>
-            <a class="abtn on" href="#screen-2" aria-current="page"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-arena"/></svg>Арена<small>3/5</small></a>
-            <button type="button" class="abtn" data-todo="Экран «Витрина» в этот концепт не входит: здесь Двор, Наставления и Разбор."><svg class="icon icon-lg" aria-hidden="true"><use href="#i-market"/></svg>Витрина</button>
-            <button type="button" class="abtn" data-todo="Экран «Дружина» в этот концепт не входит: здесь Двор, Наставления и Разбор."><svg class="icon icon-lg" aria-hidden="true"><use href="#i-people"/></svg>Дружина</button>
-            <button type="button" class="abtn" data-todo="Экран «Капище» в этот концепт не входит: здесь Двор, Наставления и Разбор."><svg class="icon icon-lg" aria-hidden="true"><use href="#i-idol"/></svg>Капище</button>
+            <a class="abtn" href="#screen-1"><img class="icon icon-lg" src="icons/house.png" alt="">Двор</a>
+            <button type="button" class="abtn" data-todo="Экран «Охота» в этот концепт не входит: здесь Двор, Наставления и Разбор."><img class="icon icon-lg" src="icons/paw.png" alt="">Охота<small>2/3</small></button>
+            <button type="button" class="abtn" data-todo="Экран «Поход» в этот концепт не входит: здесь Двор, Наставления и Разбор."><img class="icon icon-lg" src="icons/march.png" alt="">Поход<small>0/1</small></button>
+            <a class="abtn on" href="#screen-2" aria-current="page"><img class="icon icon-lg" src="icons/arena.png" alt="">Арена<small>3/5</small></a>
+            <button type="button" class="abtn" data-todo="Экран «Витрина» в этот концепт не входит: здесь Двор, Наставления и Разбор."><img class="icon icon-lg" src="icons/market.png" alt="">Витрина</button>
+            <button type="button" class="abtn" data-todo="Экран «Дружина» в этот концепт не входит: здесь Двор, Наставления и Разбор."><img class="icon icon-lg" src="icons/people.png" alt="">Дружина</button>
+            <button type="button" class="abtn" data-todo="Экран «Капище» в этот концепт не входит: здесь Двор, Наставления и Разбор."><img class="icon icon-lg" src="icons/idol.png" alt="">Капище</button>
           </nav>
         </div>
       </div>
@@ -830,7 +796,7 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
             <span class="gtop-side"><span class="nw"><b>Ратибор</b> · Витязь · 12-й</span><span class="xp-line nw">опыт <b>2 140 / 3 020</b><span class="xp-bar" aria-hidden="true"><span class="xp-fill" style="width:71%"></span></span></span></span>
             <span class="gs-title"><svg width="24" height="10" aria-hidden="true"><use href="#orn"/></svg>Схватка и разбор<svg width="24" height="10" aria-hidden="true"><use href="#orn"/></svg></span>
             <span class="gtop-side right">
-              <span class="wallet"><span><svg class="ico" aria-hidden="true"><use href="#i-gold"/></svg>12 злат</span><span><svg class="ico" aria-hidden="true"><use href="#i-silver"/></svg>40 сер</span><span><svg class="ico" aria-hidden="true"><use href="#i-gem"/></svg>36 яхонтов</span></span>
+              <span class="wallet"><span><img class="icon icon-lg" src="icons/gold.png" alt="">12 злат</span><span><img class="icon icon-lg" src="icons/silver.png" alt="">40 сер</span><span><img class="icon icon-lg" src="icons/gem.png" alt="">36 яхонтов</span></span>
               <span>день 9-й · среда · до сброса <b>7 ч 12 м</b></span>
             </span>
           </div>
@@ -838,7 +804,7 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
 
           <div class="tlstrip">
             <div class="tl-controls">
-              <span class="outcome"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Победа · 0:38</span>
+              <span class="outcome"><img class="icon" src="icons/check.png" alt="">Победа · 0:38</span>
               <span class="tl-cap">запись боя · сид <b>8841</b></span>
               <span class="speedseg" role="group" aria-label="Скорость записи" data-single>
                 <button type="button" aria-pressed="false">×1</button><button type="button" aria-pressed="false">×2</button><button type="button" class="on" aria-pressed="true">×4</button>
@@ -918,7 +884,7 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
                   </div>
                 </div>
                 <div class="gap">
-                  <div class="bar-row"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><span class="vh">Здоровье</span><span class="gbar"><span class="gtrack" aria-hidden="true"><span class="gfill hp" id="fr-fill" style="width:14%"></span></span><span class="gnum" id="fr-num">96/705</span></span></div>
+                  <div class="bar-row"><img class="icon icon-lg" src="icons/heart.png" alt=""><span class="vh">Здоровье</span><span class="gbar"><span class="gtrack" aria-hidden="true"><span class="gfill hp" id="fr-fill" style="width:14%"></span></span><span class="gnum" id="fr-num">96/705</span></span></div>
                 </div>
                 <p class="statuses-g" id="fr-status"><span class="st-g bad">«Стеною встать»: перезарядка до 0:42</span></p>
               </div>
@@ -937,20 +903,20 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
                 <div class="drow"><i>Доля</i><span class="lead"></span><b class="plain">+7% против −2%</b></div>
                 <div class="drow"><i>Запаздывание реакции</i><span class="lead"></span><b class="plain">не было</b></div>
                 <div class="drow"><i>Атак арены осталось</i><span class="lead"></span><b class="plain">2 из 5</b></div>
-                <div class="cta-row"><a class="cta-line" href="#screen-2"><svg class="icon" style="vertical-align:-2px;margin-right:6px" aria-hidden="true"><use href="#i-quill"/></svg>Править план</a><a class="cta-line gold" href="#screen-2">Ещё вызов</a></div>
+                <div class="cta-row"><a class="cta-line" href="#screen-2"><img class="icon" src="icons/quill.png" alt="" style="vertical-align:-2px;margin-right:6px">Править план</a><a class="cta-line gold" href="#screen-2">Ещё вызов</a></div>
                 <p class="p-meta gap-s">Запись боя общая: твоя и его.</p>
               </div>
             </section>
           </div>
 
           <nav class="abar" aria-label="Разделы игры">
-            <a class="abtn" href="#screen-1"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-house"/></svg>Двор</a>
-            <button type="button" class="abtn" data-todo="Экран «Охота» в этот концепт не входит: здесь Двор, Наставления и Разбор."><svg class="icon icon-lg" aria-hidden="true"><use href="#i-paw"/></svg>Охота<small>2/3</small></button>
-            <button type="button" class="abtn" data-todo="Экран «Поход» в этот концепт не входит: здесь Двор, Наставления и Разбор."><svg class="icon icon-lg" aria-hidden="true"><use href="#i-march"/></svg>Поход<small>0/1</small></button>
-            <a class="abtn on" href="#screen-2" aria-current="page"><svg class="icon icon-lg" aria-hidden="true"><use href="#i-arena"/></svg>Арена<small>3/5</small></a>
-            <button type="button" class="abtn" data-todo="Экран «Витрина» в этот концепт не входит: здесь Двор, Наставления и Разбор."><svg class="icon icon-lg" aria-hidden="true"><use href="#i-market"/></svg>Витрина</button>
-            <button type="button" class="abtn" data-todo="Экран «Дружина» в этот концепт не входит: здесь Двор, Наставления и Разбор."><svg class="icon icon-lg" aria-hidden="true"><use href="#i-people"/></svg>Дружина</button>
-            <button type="button" class="abtn" data-todo="Экран «Капище» в этот концепт не входит: здесь Двор, Наставления и Разбор."><svg class="icon icon-lg" aria-hidden="true"><use href="#i-idol"/></svg>Капище</button>
+            <a class="abtn" href="#screen-1"><img class="icon icon-lg" src="icons/house.png" alt="">Двор</a>
+            <button type="button" class="abtn" data-todo="Экран «Охота» в этот концепт не входит: здесь Двор, Наставления и Разбор."><img class="icon icon-lg" src="icons/paw.png" alt="">Охота<small>2/3</small></button>
+            <button type="button" class="abtn" data-todo="Экран «Поход» в этот концепт не входит: здесь Двор, Наставления и Разбор."><img class="icon icon-lg" src="icons/march.png" alt="">Поход<small>0/1</small></button>
+            <a class="abtn on" href="#screen-2" aria-current="page"><img class="icon icon-lg" src="icons/arena.png" alt="">Арена<small>3/5</small></a>
+            <button type="button" class="abtn" data-todo="Экран «Витрина» в этот концепт не входит: здесь Двор, Наставления и Разбор."><img class="icon icon-lg" src="icons/market.png" alt="">Витрина</button>
+            <button type="button" class="abtn" data-todo="Экран «Дружина» в этот концепт не входит: здесь Двор, Наставления и Разбор."><img class="icon icon-lg" src="icons/people.png" alt="">Дружина</button>
+            <button type="button" class="abtn" data-todo="Экран «Капище» в этот концепт не входит: здесь Двор, Наставления и Разбор."><img class="icon icon-lg" src="icons/idol.png" alt="">Капище</button>
           </nav>
         </div>
       </div>
@@ -1061,7 +1027,7 @@ body{background:var(--pit);color:var(--pit-fg);font:400 15px/1.6 var(--serif)}
   if(claim)claim.addEventListener('click',function(){
     claim.disabled=true;claim.textContent='Взят';
     var today=document.getElementById('gift-today');
-    if(today){today.classList.remove('now');today.classList.add('got');today.innerHTML='<b>4</b><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>';}
+    if(today){today.classList.remove('now');today.classList.add('got');today.innerHTML='<b>4</b><img class="icon" src="icons/check.png" alt="">';}
     var note=document.getElementById('gift-note');
     if(note)note.textContent='4-й день взят. Следующий дар — завтра.';
     say('Дар за 4-й день получен: 2 зелья.');

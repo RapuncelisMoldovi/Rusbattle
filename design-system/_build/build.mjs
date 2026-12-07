@@ -1,8 +1,8 @@
 // Сборка стори-бука: ui-kit.html = каркас + tokens.css + base.css + components.css + kit.css + body.html
-// Иконки и узор-причелина врастраются из РАБОЧЕГО борда «Гравюра» —
-// стори-бук не расходится с ним по умолчанию.
+// Узор-причелина врастраивается из РАБОЧЕГО борда «Гравюра» — стори-бук не расходится
+// с ним по умолчанию.
 // Запуск: node _build/build.mjs  (из design-system/)
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -15,14 +15,14 @@ const css = [read("../tokens.css"), read("../base.css"), read("../components.css
 
 const body = read("body.html");
 
-// SVG-словарь (линия + иконки-арты + узор o-sun) берём из рабочего борда: первый <defs>.
+// Из рабочего борда берём первый <defs>: там узор-причелина (o-sun) и орнамент заголовка (orn).
 const boardPath = join(here, "..", "..", "prototypes", "Г-Гравюра", "СказочнаяРусь-Г-Гравюра.html");
 const board = readFileSync(boardPath, "utf8");
 const defs = board.match(/<defs>([\s\S]*?)<\/defs>/);
-if (!defs) throw new Error("в рабочем борде не найден <defs> с иконками и узором");
+if (!defs) throw new Error("в рабочем борде не найден <defs> с узором");
 const gvBlock = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${defs[1]}</defs></svg>`;
 
-// растровые арты снаряжения: копия рядом с стори-буком (assets-gear/)
+// растровые арты снаряжения: копия рядом со стори-буком (assets-gear/)
 const gearSrc = join(here, "..", "..", "prototypes", "Г-Гравюра", "icons", "gear");
 const gearDst = join(here, "..", "assets-gear");
 let copied = 0;
@@ -33,23 +33,21 @@ try {
   console.error("не удалось скопировать арты снаряжения:", e.message);
 }
 
-// иконки-арты (объёмные): отдельные SVG рядом со стори-буком (assets-icons/).
-// Список берём из блока ИКОНКИ-АРТЫ борда, чтобы файлы не разошлись со спрайтом.
-const artBlockDefs = defs[1].match(/<!-- ИКОНКИ-АРТЫ:НАЧАЛО[\s\S]*?<!-- ИКОНКИ-АРТЫ:КОНЕЦ -->/);
-const artIds = artBlockDefs ? [...artBlockDefs[0].matchAll(/<symbol id="([^"]+)"/g)].map((m) => m[1]) : [];
-const iconsSrc = join(here, "..", "..", "prototypes", "Г-Гравюра", "icons", "dist", "svg");
+// иконки — растровый пак PNG 64×64: источник в наборе иконок борда, копия рядом со стори-буком (assets-icons/).
+// Папка пересоздаётся целиком, чтобы снятые с работы знаки не оставались в ките.
+const iconsSrc = join(here, "..", "..", "prototypes", "Г-Гравюра", "icons");
 const iconsDst = join(here, "..", "assets-icons");
-let iconsCopied = 0;
-try {
-  mkdirSync(iconsDst, { recursive: true });
-  for (const id of artIds) {
-    const name = id.replace(/^i-/, "") + ".svg";
-    copyFileSync(join(iconsSrc, name), join(iconsDst, name));
-    iconsCopied++;
-  }
-} catch (e) {
-  console.error("не удалось скопировать иконки-арты:", e.message);
-}
+const iconFiles = readdirSync(iconsSrc).filter((f) => f.endsWith(".png")).sort();
+if (!iconFiles.length) throw new Error("в наборе иконок нет PNG: " + iconsSrc);
+rmSync(iconsDst, { recursive: true, force: true });
+mkdirSync(iconsDst, { recursive: true });
+for (const f of iconFiles) copyFileSync(join(iconsSrc, f), join(iconsDst, f));
+// ссылки body.html и набор не должны расходиться — иначе на странице будет битая картинка
+const used = new Set([...body.matchAll(/src="assets-icons\/([^"]+)"/g)].map((m) => m[1]));
+const missing = [...used].filter((f) => !iconFiles.includes(f));
+if (missing.length) throw new Error("в body.html есть иконки, которых нет в наборе: " + missing.join(", "));
+const unused = iconFiles.filter((f) => !used.has(f));
+if (unused.length) console.warn("иконки не используются в стори-буке:", unused.join(", "));
 
 // портреты классов (квадратные арты 512×512): копия рядом со стори-буком (assets-portraits/)
 const portraitsSrc = join(here, "..", "..", "art", "classes");
@@ -93,4 +91,4 @@ if (!html.includes("</body>")) throw new Error("в body.html нет закрыв
 html = html.replace("</body>", gvBlock + "\n</body>");
 const out = join(here, "..", "ui-kit.html");
 writeFileSync(out, html);
-console.log("собрано:", out, `(${html.length} байт, артов снаряжения: ${copied}, иконок-артов: ${iconsCopied}, портретов: ${portraitsCopied})`);
+console.log("собрано:", out, `(${html.length} байт, артов снаряжения: ${copied}, иконок: ${iconFiles.length}, портретов: ${portraitsCopied})`);

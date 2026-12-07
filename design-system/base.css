@@ -35,14 +35,11 @@ p{margin:0}
 /* Моно-число: время, статы, рейтинги */
 .t-num{font-family:var(--mono);font-size:var(--fs-caption);font-variant-numeric:tabular-nums}
 
-/* ---------- Иконки: моно-линия SVG 24-сетки ---------- */
-.icon{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* ---------- Иконки: растровые знаки PNG 64×64 (icons/), своя палитра ---------- */
+.icon{width:15px;height:15px;flex:none;object-fit:contain}
 .icon-lg{width:18px;height:18px}
-/* ---------- Иконки-арты: объёмные знаки 32-сетки, своя палитра (icons/kit.mjs) ---------- */
-/* цветом текста не красятся; меньше 15px не ставить; рядом всегда слово-название */
-.ico{width:18px;height:18px;flex:none}
-.ico-sm{width:15px;height:15px}
-.ico-lg{width:30px;height:30px}
+.icon-xl{width:30px;height:30px}
+/* цветом текста не красятся; состояния — фильтром (--icon-idle, --icon-off); меньше 15px не ставить; рядом всегда слово-название */
 /* орнамент-разделитель заголовка экрана */
 .orn-mark{color:var(--brass);flex:none}
 

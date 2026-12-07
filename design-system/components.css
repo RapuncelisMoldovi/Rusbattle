@@ -74,7 +74,7 @@
   background-size:12px 1px,1px 12px,12px 1px,1px 12px,12px 1px,1px 12px,12px 1px,1px 12px;
   background-position:0 0,0 0,100% 0,100% 0,0 100%,0 100%,100% 100%,100% 100%}
 .pnl-h{display:flex;flex-wrap:wrap;align-items:center;gap:2px var(--sp-3);justify-content:center;margin:0;padding:var(--sp-4) var(--sp-6);border-bottom:1px solid var(--brass-faint);font-size:var(--fs-caption);font-weight:600;letter-spacing:var(--ls-caps-panel);text-transform:uppercase;color:var(--brass);text-align:center;line-height:1.5}
-.pnl-h svg{color:var(--brass);flex:none}
+.pnl-h .icon{flex:none}
 .pnl-h .sub{letter-spacing:.02em;text-transform:none;color:var(--ash);font-weight:400}
 .pnl-h .sub b{color:var(--brass-bright);font-weight:600;font-variant-numeric:tabular-nums}
 .pnl-b{padding:var(--sp-5) var(--sp-6)}
@@ -88,8 +88,7 @@
 .p-meta{margin:2px 0 0;font-size:var(--fs-caption);line-height:1.45;color:var(--ash);text-wrap:pretty}
 .note{margin:0;font-size:var(--fs-text);line-height:1.5;color:var(--ash);text-wrap:pretty}
 .bar-row{display:grid;grid-template-columns:18px minmax(0,1fr);gap:var(--sp-3);align-items:center;padding:var(--sp-1) 0}
-.bar-row>svg{justify-self:center}
-.bar-row .icon{color:var(--ash)}
+.bar-row>.icon{justify-self:center}
 .gbar{display:grid;grid-template-columns:minmax(0,1fr) auto;height:22px;border:1px solid var(--brass-dim);background:var(--bark)}
 .gtrack{position:relative;padding:1px 0 1px 1px}
 .gfill{display:block;height:100%}
@@ -149,7 +148,7 @@
 .board-l{list-style:none;margin:0;padding:0}
 .board-l li{display:grid;grid-template-columns:18px minmax(0,1fr) auto auto;gap:var(--sp-4);align-items:center;padding:var(--sp-3) 0;border-bottom:1px solid var(--brass-faint)}
 .board-l li:last-of-type{border-bottom:0}
-.board-l .icon{color:var(--ash)}
+.board-l .icon{filter:var(--icon-off)}
 .bn{min-width:0;color:var(--bone);line-height:1.35}
 .bn small{display:block;font-size:var(--fs-caption);line-height:1.45;color:var(--ash)}
 .pips{display:inline-flex;gap:3px}
@@ -157,7 +156,7 @@
 .pips i.on{background:var(--brass);border-color:var(--brass)}
 .cnt{font-size:var(--fs-text);color:var(--brass-bright);white-space:nowrap;font-variant-numeric:tabular-nums}
 .cnt.off{color:var(--ash);font-size:var(--fs-caption);letter-spacing:.06em;text-transform:uppercase}
-.board-l li.off .bn,.board-l li.off .icon{color:var(--ash)}
+.board-l li.off .bn{color:var(--ash)}
 .foot{margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--brass-faint);font-size:var(--fs-caption);line-height:1.45;color:var(--ash)}
 .foot b{color:var(--brass-bright);font-weight:600}
 
@@ -173,24 +172,23 @@
 /* ---------- 11. ДАР ЗА ВХОД: 7 плиток цикла ---------- */
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--sp-1);margin:0;padding:0;list-style:none}
 .days li{display:grid;justify-items:center;align-content:center;gap:2px;min-height:40px;padding:var(--sp-1) 0;border:1px solid var(--brass-dim);font-family:var(--mono);font-size:var(--fs-caption);line-height:1.3;color:var(--ash);font-variant-numeric:tabular-nums}
-.days li .icon{width:12px;height:12px}
-.days li .ico{width:15px;height:15px}
+.days li .icon{width:15px;height:15px;filter:var(--icon-off)}
 .days li.got{border-color:var(--brass);color:var(--brass-bright)}
-.days li.got .icon{color:var(--brass)}
+.days li.got .icon{filter:none}
 .days li.now{border-color:var(--brass);background:var(--inset);color:var(--brass-bright);font-weight:600;box-shadow:inset 0 0 0 1px var(--brass-faint)}
-.days li.now .icon{color:var(--brass-bright)}
-.days li.spin .icon{color:var(--rl)}
+.days li.now .icon{filter:none}
+.days li.spin .icon{filter:none}
 .claim{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3) var(--sp-5);margin-top:var(--sp-4)}
 .claim .note{flex:1 1 140px}
 
 /* ---------- 12. ЛЕНТА ДЕЙСТВИЙ: общая навигация экранов ---------- */
 .abar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--sp-3);padding:var(--sp-5) var(--sp-7) var(--sp-7)}
-.abtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-2);border:1px solid var(--brass-dim);background:var(--oak);color:var(--bone);padding:11px var(--sp-1) 9px;font-size:var(--fs-caption);font-weight:600;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;min-height:var(--hit);text-align:center;text-decoration:none}
-.abtn .icon{color:var(--brass)}
-.abtn small{font-family:var(--mono);font-size:var(--fs-caption);color:var(--ash);letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}
+.abtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--sp-2);border:1px solid var(--brass-dim);background:var(--oak);color:var(--bone);padding:11px var(--sp-1) 9px;font-size:var(--fs-caption);font-weight:600;cursor:pointer;min-height:var(--hit);text-align:center;text-decoration:none}
+.abtn .icon{filter:var(--icon-idle);transition:filter var(--t-fast) var(--ease)}
+.abtn small{font-family:var(--mono);font-size:var(--fs-caption);color:var(--ash);font-variant-numeric:tabular-nums}
 .abtn:hover{background:var(--inset)}
 .abtn.on{border-color:var(--brass);color:var(--brass-bright);background:var(--inset);box-shadow:inset 0 -3px 0 var(--brass)}
-.abtn.on .icon{color:var(--brass-bright)}
+.abtn.on .icon{filter:none}
 @container gs (max-width:599px){
   .gtop{grid-template-columns:minmax(0,1fr);justify-items:center;gap:var(--sp-2);text-align:center}
   .gtop-side{justify-content:center;text-align:center}
@@ -204,7 +202,7 @@
 .moves{list-style:none;margin:0;padding:0}
 .moves li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:var(--sp-3);align-items:start;padding:var(--sp-3) 0;border-bottom:1px solid var(--brass-faint)}
 .moves li:last-child{border-bottom:0}
-.moves .icon{color:var(--ash);margin-top:2px}
+.moves .icon{margin-top:2px}
 .mt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px var(--sp-3);min-width:0}
 .moves b{font-weight:400;color:var(--bone);line-height:1.35}
 .tags{display:inline-flex;flex-wrap:wrap;gap:var(--sp-1);margin-left:auto}
@@ -214,7 +212,7 @@
 /* ---------- 14. СТОЙКИ: три печати, одна на бой ---------- */
 .stance-sq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-3)}
 .sq{display:flex;flex-direction:column;align-items:center;gap:var(--sp-2);border:1px solid var(--brass-dim);background:var(--oak);color:var(--bone);padding:var(--sp-4) var(--sp-1);text-align:center;cursor:pointer;font:inherit;min-width:0}
-.sq .icon{color:var(--brass);width:22px;height:22px}
+.sq .icon{width:22px;height:22px}
 .sq b{font-size:var(--fs-caption);letter-spacing:.08em;text-transform:uppercase;font-weight:600;line-height:1.45}
 .sq small{display:block;width:100%;font-size:var(--fs-caption);line-height:1.4;color:var(--ash);font-variant-numeric:tabular-nums}
 .sq small span{display:block}
@@ -229,15 +227,16 @@
 .plan li{display:grid;grid-template-columns:24px 18px minmax(0,1fr) auto;gap:var(--sp-4);align-items:start;padding:9px 0;border-bottom:1px solid var(--brass-faint)}
 .plan li:last-child{border-bottom:0}
 .order{font-size:var(--fs-order);line-height:1.35;color:var(--brass-bright);text-align:right;font-variant-numeric:tabular-nums}
-.plan .icon{color:var(--brass);margin-top:3px}
+.plan .icon{margin-top:3px}
 .pb{min-width:0}
 .pb b{display:block;font-weight:600;color:var(--bone);line-height:1.35}
 .cond{display:flex;align-items:center;width:100%;min-height:var(--hit);margin-top:1px;padding:2px 0;border:0;background:none;font:italic 400 var(--fs-caption)/1.45 var(--serif);color:var(--ash);text-align:start;cursor:pointer;text-decoration:underline dotted;text-decoration-color:var(--brass-dim);text-underline-offset:3px}
 .cond:hover{color:var(--bone)}
 .mv{display:flex;gap:var(--sp-1);margin-top:1px}
 .mv button{display:grid;place-items:center;width:24px;height:24px;padding:0;border:1px solid var(--brass-dim);background:var(--oak);color:var(--ash);cursor:pointer}
-.mv button .icon{width:14px;height:14px}
+.mv button .icon{width:15px;height:15px;transition:filter var(--t-fast) var(--ease)}
 .mv button:hover:not(:disabled){color:var(--brass-bright);background:var(--inset)}
+.mv button:hover:not(:disabled) .icon{filter:brightness(1.2)}
 .mv button:disabled{opacity:.35;cursor:default}
 .plan li.empty{grid-template-columns:24px minmax(0,1fr)}
 .add{grid-column:2 / -1;display:block;width:100%;min-height:36px;padding:var(--sp-4);border:1px dashed var(--brass-dim);background:none;color:var(--ash);font:italic 400 var(--fs-small)/1.45 var(--serif);cursor:pointer;text-align:center}

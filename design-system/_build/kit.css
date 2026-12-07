@@ -43,7 +43,7 @@
 .demo .pnl{box-shadow:none}
 .demo-slim{padding:var(--sp-5)}
 
-.snippet{margin:0;background:var(--inset);color:var(--bone);font-family:var(--mono);font-size:var(--fs-text);line-height:1.6;padding:14px 16px;overflow-x:auto;border:1px solid var(--brass-faint)}
+.snippet{margin:0;background:var(--inset);color:var(--bone);font-family:var(--mono);font-size:var(--fs-text);line-height:1.6;padding:14px 16px;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--brass-faint)}
 
 /* цветовая витрина */
 .swatch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
@@ -58,26 +58,23 @@
 .scale-bar{height:10px;background:var(--brass);display:inline-block}
 
 /* витрина иконок */
-.icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:10px}
-.icon-cell{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border:1px dotted var(--brass-dim);font-size:var(--fs-caption);color:var(--ash);text-align:center}
-.icon-cell .icon{color:var(--bone)}
-
-/* витрина иконок-артов */
 .ico-cap{margin:0 0 10px;font-size:var(--fs-caption);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
-.ico-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-bottom:14px}
-.ico-card{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px;border:1px dotted var(--brass-dim);text-align:center}
-.ico-stage{width:48px;height:48px;display:flex;align-items:center;justify-content:center;margin-bottom:2px;background:var(--bark);border:1px solid var(--brass-dim)}
-.ico-card b{font-size:var(--fs-small);color:var(--bone)}
-.ico-card code,.ico-table code{font-family:var(--mono);font-size:var(--fs-caption);color:var(--ash)}
-.ico-card span:last-child{font-size:var(--fs-caption);color:var(--ash);text-wrap:balance}
-.ico-table{width:100%;border-collapse:collapse;font-size:var(--fs-caption);color:var(--ash)}
-.ico-table th,.ico-table td{padding:6px 12px 6px 0;text-align:left;vertical-align:middle;border-bottom:1px solid var(--brass-faint)}
-.ico-table th{font-weight:400}
-.ico-table td svg{vertical-align:middle;margin-right:8px}
-.ico-table .on-bark,.ico-table .on-inset{padding:6px 12px}
+.icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.icon-cell{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 8px;border:1px dotted var(--brass-dim);text-align:center}
+.icon-stage{width:48px;height:48px;display:flex;align-items:center;justify-content:center;margin-bottom:2px;background:var(--bark);border:1px solid var(--brass-dim)}
+.icon-cell b{font-size:var(--fs-small);color:var(--bone)}
+.icon-file{display:block;padding:3px 0;color:var(--ash);text-decoration:none}
+/* узкий экран: колонка стори не растягивается контентом, таблица прокручивается внутри себя */
+#icons .story-body>*{min-width:0}
+.icon-scroll{max-width:100%;overflow-x:auto}
+.icon-file code,.icon-table code{font-family:var(--mono);font-size:var(--fs-caption);color:var(--ash)}
+.icon-table{width:100%;border-collapse:collapse;font-size:var(--fs-caption);color:var(--ash)}
+.icon-table th,.icon-table td{padding:6px 12px 6px 0;text-align:left;vertical-align:middle;white-space:nowrap;border-bottom:1px solid var(--brass-faint)}
+.icon-table th{font-weight:400}
+.icon-table td .icon{vertical-align:middle}
+.icon-table .on-bark,.icon-table .on-inset{padding:6px 12px}
 .on-bark{background:var(--bark)}
 .on-inset{background:var(--inset)}
-.ico-file{color:var(--bone)}
 
 /* набор портретов классов */
 .portrait-set{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sp-3);max-width:520px}
